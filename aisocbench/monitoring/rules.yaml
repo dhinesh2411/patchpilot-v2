@@ -1,0 +1,15 @@
+groups:
+  - name: soc-workbench
+    rules:
+      - alert: SocInvestigationBacklog
+        expr: soc_investigation_overdue_seconds > 300
+        for: 5m
+        annotations: {summary: "Investigation work is over five minutes overdue"}
+      - alert: SocDeadJobs
+        expr: soc_investigation_dead_jobs > 0
+        for: 1m
+        annotations: {summary: "A case exhausted its recovery attempts"}
+      - alert: SocPollingFailure
+        expr: soc_collector_errors > 0
+        for: 5m
+        annotations: {summary: "A configured collector is failing"}

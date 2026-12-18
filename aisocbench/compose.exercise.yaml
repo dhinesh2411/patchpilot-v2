@@ -1,0 +1,29 @@
+services:
+  backend:
+    volumes: [./data/verified-exercise:/data]
+    environment:
+      SOC_RESEARCH_AGENTS_FILE: /run/backend/exercise-research.json
+  worker:
+    volumes: [./data/verified-exercise:/data]
+  notifier:
+    volumes: [./data/verified-exercise:/data]
+  agent:
+    environment:
+      SOC_AI_MODEL: qwen2.5:1.5b
+      SOC_OLLAMA_URL: http://127.0.0.1:11434
+      SOC_AGENT_TOKEN_FILE: /run/agent/exercise-token
+  exercise-model:
+    image: ollama/ollama:latest
+    network_mode: service:agent
+    restart: unless-stopped
+    environment: {OLLAMA_HOST: "127.0.0.1:11434"}
+    volumes:
+      - type: volume
+        source: exercise_models
+        target: /root/.ollama/models
+        read_only: true
+        volume: {subpath: models}
+volumes:
+  exercise_models:
+    external: true
+    name: northline_ollama_models

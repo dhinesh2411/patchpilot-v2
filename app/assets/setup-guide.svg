@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="PatchPilot autonomous patch management flow">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/><stop offset="0.55" stop-color="#0b1a2f"/><stop offset="1" stop-color="#0d2131"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5eead4"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Arial, sans-serif; fill: #e8effa; }
+      .m { font-family: 'Segoe UI', Arial, sans-serif; fill: #9fb3d1; font-size: 13px; }
+      .h { font-family: 'Segoe UI', Arial, sans-serif; fill: #ffffff; font-weight: 700; font-size: 15px; }
+      .brand { font-family: 'Segoe UI', Arial, sans-serif; fill: #5eead4; font-weight: 800; font-size: 34px; letter-spacing: .3px; }
+      .box { fill: #10203a; stroke: #2a4166; stroke-width: 1.5; }
+      .stage { fill: #0f2532; stroke: #1f6f68; stroke-width: 1.5; }
+      .num { font-family: 'Segoe UI', Arial, sans-serif; fill: #06231f; font-weight: 800; font-size: 13px; }
+      .chip { font-family: 'Segoe UI', Arial, sans-serif; fill: #a7f3d0; font-size: 12px; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <!-- decorative glow -->
+  <circle cx="1080" cy="70" r="170" fill="#14b8a6" opacity="0.07"/>
+  <circle cx="120" cy="540" r="190" fill="#3b82f6" opacity="0.07"/>
+
+  <text x="48" y="66" class="brand">PatchPilot</text>
+  <text x="290" y="64" class="t" font-size="20" font-weight="600">Autonomous Patch Management</text>
+  <text x="48" y="94" class="m">Discover → scan with multiple real scanners → agentic remediation → verification &amp; rollback → HTML + PDF report</text>
+
+  <!-- Sources row -->
+  <g>
+    <rect x="48" y="126" width="190" height="66" rx="11" class="box"/>
+    <text x="66" y="152" class="h">Linux servers</text><text x="66" y="172" class="m">SSH · apt / dnf / apk</text>
+    <rect x="258" y="126" width="190" height="66" rx="11" class="box"/>
+    <text x="276" y="152" class="h">Windows servers</text><text x="276" y="172" class="m">WinRM · Windows Update / KB</text>
+    <rect x="468" y="126" width="190" height="66" rx="11" class="box"/>
+    <text x="486" y="152" class="h">Docker hosts</text><text x="486" y="172" class="m">Images · containers · redeploy</text>
+    <rect x="678" y="126" width="190" height="66" rx="11" class="box"/>
+    <text x="696" y="152" class="h">Kubernetes</text><text x="696" y="172" class="m">Workloads · rollout · undo</text>
+    <rect x="888" y="126" width="264" height="66" rx="11" class="box"/>
+    <text x="906" y="152" class="h">GitHub / GitLab code &amp; CI</text><text x="906" y="172" class="m">Manifests · lockfiles · PR / MR pipelines</text>
+  </g>
+  <!-- connecting lines down to harness -->
+  <g stroke="#2a4166" stroke-width="1.5" fill="none">
+    <path d="M143 192 V222 H565"/><path d="M353 192 V222"/><path d="M563 192 V222"/><path d="M773 192 V222 H565"/><path d="M1020 192 V222 H565"/>
+  </g>
+  <line x1="565" y1="222" x2="565" y2="244" stroke="#5eead4" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- Agent harness band -->
+  <rect x="48" y="248" width="1104" height="112" rx="14" fill="#0c2130" stroke="#1f6f68" stroke-width="1.6"/>
+  <text x="68" y="276" class="h" fill="#5eead4">Agentic harness — LLM agents decide, real tools execute</text>
+  <rect x="68" y="290" width="212" height="52" rx="9" fill="#0b1a2c" stroke="#1f6f68"/>
+  <text x="174" y="312" class="t" text-anchor="middle" font-weight="700" font-size="13">Supervisor agent</text>
+  <text x="174" y="330" class="m" text-anchor="middle">goal loop · budgets · audit</text>
+  <line x1="280" y1="316" x2="312" y2="316" stroke="#5eead4" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="316" y="290" width="212" height="52" rx="9" fill="#0b1a2c" stroke="#1f6f68"/>
+  <text x="422" y="312" class="t" text-anchor="middle" font-weight="700" font-size="13">Dynamic specialist agents</text>
+  <text x="422" y="330" class="m" text-anchor="middle">spawned in parallel per task</text>
+  <line x1="528" y1="316" x2="560" y2="316" stroke="#5eead4" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="564" y="290" width="212" height="52" rx="9" fill="#0b1a2c" stroke="#1f6f68"/>
+  <text x="670" y="312" class="t" text-anchor="middle" font-weight="700" font-size="13">Real tool layer</text>
+  <text x="670" y="330" class="m" text-anchor="middle">SSH · WinRM · Docker · K8s · CI · probes</text>
+  <line x1="776" y1="316" x2="808" y2="316" stroke="#5eead4" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="812" y="290" width="192" height="52" rx="9" fill="#0b1a2c" stroke="#1f6f68"/>
+  <text x="908" y="312" class="t" text-anchor="middle" font-weight="700" font-size="13">Knowledge graph</text>
+  <text x="908" y="330" class="m" text-anchor="middle">targets ↔ packages ↔ CVEs</text>
+  <line x1="1004" y1="316" x2="1032" y2="316" stroke="#5eead4" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="1036" y="290" width="96" height="52" rx="9" fill="#0b1a2c" stroke="#1f6f68"/>
+  <text x="1084" y="312" class="t" text-anchor="middle" font-weight="700" font-size="13">Evidence</text>
+  <text x="1084" y="330" class="m" text-anchor="middle">snapshots</text>
+
+  <!-- stage flow -->
+  <g>
+    <rect x="48" y="388" width="196" height="102" rx="12" class="stage"/>
+    <circle cx="72" cy="414" r="13" fill="url(#teal)"/><text x="72" y="419" class="num" text-anchor="middle">1</text>
+    <text x="94" y="419" class="h">Discover</text>
+    <text x="64" y="444" class="m">Hosts, packages, services,</text>
+    <text x="64" y="462" class="m">containers, workloads,</text>
+    <text x="64" y="480" class="m">repos &amp; CI manifests</text>
+
+    <line x1="244" y1="439" x2="270" y2="439" stroke="#5eead4" stroke-width="2.5" marker-end="url(#ar)"/>
+    <rect x="274" y="388" width="196" height="102" rx="12" class="stage"/>
+    <circle cx="298" cy="414" r="13" fill="url(#blue)"/><text x="298" y="419" class="num" text-anchor="middle">2</text>
+    <text x="320" y="419" class="h">Scan</text>
+    <text x="290" y="444" class="m">Trivy · Grype</text>
+    <text x="290" y="462" class="m">OSV-Scanner · Nuclei</text>
+    <text x="290" y="480" class="m">+ imported scan reports</text>
+
+    <line x1="470" y1="439" x2="496" y2="439" stroke="#5eead4" stroke-width="2.5" marker-end="url(#ar)"/>
+    <rect x="500" y="388" width="196" height="102" rx="12" class="stage"/>
+    <circle cx="524" cy="414" r="13" fill="url(#amber)"/><text x="524" y="419" class="num" text-anchor="middle">3</text>
+    <text x="546" y="419" class="h">Remediate</text>
+    <text x="516" y="444" class="m">Package upgrades, KBs,</text>
+    <text x="516" y="462" class="m">image redeploys, rollouts,</text>
+    <text x="516" y="480" class="m">dependency PR / MR + CI</text>
+
+    <line x1="696" y1="439" x2="722" y2="439" stroke="#5eead4" stroke-width="2.5" marker-end="url(#ar)"/>
+    <rect x="726" y="388" width="196" height="102" rx="12" class="stage"/>
+    <circle cx="750" cy="414" r="13" fill="url(#teal)"/><text x="750" y="419" class="num" text-anchor="middle">4</text>
+    <text x="772" y="419" class="h">Verify &amp; rollback</text>
+    <text x="742" y="444" class="m">Health, HTTP, logs, pods,</text>
+    <text x="742" y="462" class="m">version checks + re-scan.</text>
+    <text x="742" y="480" class="m">Unhealthy → auto rollback</text>
+
+    <line x1="922" y1="439" x2="948" y2="439" stroke="#5eead4" stroke-width="2.5" marker-end="url(#ar)"/>
+    <rect x="952" y="388" width="200" height="102" rx="12" class="stage"/>
+    <circle cx="976" cy="414" r="13" fill="url(#blue)"/><text x="976" y="419" class="num" text-anchor="middle">5</text>
+    <text x="998" y="419" class="h">Report</text>
+    <text x="968" y="444" class="m">Automatic HTML + PDF</text>
+    <text x="968" y="462" class="m">before/after evidence,</text>
+    <text x="968" y="480" class="m">rollbacks &amp; audit trail</text>
+  </g>
+
+  <!-- footer chips -->
+  <g>
+    <rect x="48" y="522" width="150" height="34" rx="17" fill="#0b2a2a" stroke="#1f6f68"/>
+    <text x="123" y="544" class="chip" text-anchor="middle">Live by default</text>
+    <rect x="214" y="522" width="190" height="34" rx="17" fill="#0b2a2a" stroke="#1f6f68"/>
+    <text x="309" y="544" class="chip" text-anchor="middle">No approval gate</text>
+    <rect x="420" y="522" width="200" height="34" rx="17" fill="#0b2a2a" stroke="#1f6f68"/>
+    <text x="520" y="544" class="chip" text-anchor="middle">Real environment tools only</text>
+    <rect x="636" y="522" width="230" height="34" rx="17" fill="#0b2a2a" stroke="#1f6f68"/>
+    <text x="751" y="544" class="chip" text-anchor="middle">Every run is evidence-backed</text>
+    <rect x="882" y="522" width="270" height="34" rx="17" fill="#0b2a2a" stroke="#1f6f68"/>
+    <text x="1017" y="544" class="chip" text-anchor="middle">Fully autonomous agentic remediation</text>
+  </g>
+</svg>

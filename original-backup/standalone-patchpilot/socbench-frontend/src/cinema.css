@@ -1,0 +1,1068 @@
+/* ==========================================================================
+   Overview posture, gauges and charts for the newer screens, plus shared
+   route and list loading states. Token-driven; flat like the rest of the
+   workbench (no blur, glow or ambient light).
+   ========================================================================== */
+.cc-panel {
+  padding: 20px 22px 18px;
+}
+.cc-grid,
+.cc {
+  gap: var(--space-md);
+}
+.page-sub {
+  max-width: 68ch;
+  margin: 8px 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+/* ---------- Overview: enterprise posture (the one focal point) ---------- */
+.posture {
+  --tone: var(--color-accent);
+  color: var(--color-ink);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 24px 32px 24px 24px;
+  border-radius: var(--radius-card);
+  border: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+}
+.posture-loading {
+  min-height: 228px;
+}
+[data-tone="ok"] {
+  --tone: var(--color-ok);
+}
+[data-tone="cool"] {
+  --tone: var(--color-cool);
+}
+[data-tone="warn"] {
+  --tone: var(--color-warn);
+}
+[data-tone="high"] {
+  --tone: var(--chart-sev-high);
+}
+[data-tone="bad"] {
+  --tone: var(--chart-sev-critical);
+}
+[data-tone="muted"] {
+  --tone: var(--color-muted);
+}
+.gauge {
+  position: relative;
+  width: 184px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.gauge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.gauge circle {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.gauge-track {
+  stroke: var(--color-rule);
+}
+.gauge-value {
+  stroke: var(--tone);
+}
+.gauge-tick {
+  stroke: var(--color-paper-2);
+  stroke-width: 2;
+}
+.gauge-sweep {
+  display: none;
+}
+.gauge-readout {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+}
+.gauge-readout strong {
+  font-family: var(--font-readout);
+  font-size: 2.9rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+.gauge-readout .gauge-na {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+}
+.gauge-readout small {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+.posture-copy h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 1.05rem + 1vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.posture-band {
+  color: var(--tone);
+}
+.posture-meta {
+  margin: 6px 0 18px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.posture-drivers {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 460px;
+}
+.posture-drivers li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+.posture-drivers b {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--color-ink);
+}
+.posture-drivers i {
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-rule);
+  overflow: hidden;
+}
+.posture-drivers i span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--tone) 80%, var(--color-ink) 0%);
+}
+.posture-threat {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  padding-left: 32px;
+  border-left: 1px solid color-mix(in oklab, var(--color-rule) 60%, transparent);
+}
+.posture-threat h3 {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+.threat-link {
+  display: grid;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.threat-link b {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.threat-link:hover b {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.threat-top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.threat-status,
+.threat-entity {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.posture-exposure {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.posture-exposure b {
+  font-family: var(--font-readout);
+  font-size: 1.05rem;
+  color: var(--color-ink);
+}
+.posture-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-accent-text);
+  text-decoration: none;
+}
+.posture-link svg {
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.posture-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Overview: autonomy (reuses the posture layout) ---------- */
+.autonomy-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin: 0;
+  max-width: 520px;
+}
+.autonomy-facts > div {
+  display: grid;
+  justify-content: start;
+  gap: 2px;
+  padding: 0;
+  border-bottom: 0;
+}
+.autonomy-facts dt {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.autonomy-facts dd {
+  margin: 0;
+  text-align: left;
+  font-family: var(--font-readout);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.autonomy-human {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+.autonomy-human b {
+  font-family: var(--font-readout);
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--tone);
+}
+.autonomy-human span {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+.agentfeed [data-tone="accent"] {
+  --tone: var(--color-accent);
+}
+.agentfeed [data-tone] .lf-sev {
+  background: var(--tone);
+}
+.agentfeed [data-tone="bad"] .lf-sev {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--tone) 22%, transparent);
+}
+
+/* ---------- ATT&CK kill chain heatmap (SOC dashboard and CISO) ---------- */
+.ciso-killchain {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ciso-killchain > li {
+  --heat: 0;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 4px;
+  min-height: 108px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--color-paper-3);
+  color: var(--color-muted);
+}
+.ciso-killchain > li.is-seen {
+  background: color-mix(
+    in oklab,
+    var(--chart-sev-critical) calc(10% + var(--heat) * 30%),
+    var(--color-paper-3)
+  );
+  color: var(--color-ink);
+}
+.ciso-tactic-step {
+  font-family: var(--font-readout);
+  font-size: 0.68rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ciso-tactic-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.ciso-tactic-count {
+  align-self: end;
+  font-family: var(--font-readout);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.ciso-tactic-count small {
+  font-family: var(--font-body, inherit);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: inherit;
+  opacity: 0.8;
+}
+.ciso-tactic-techs {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.64rem;
+  line-height: 1.35;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Overview: KPI rail, feed, charts ---------- */
+.metric-rail {
+  border-color: color-mix(in oklab, var(--color-rule) 45%, transparent);
+  box-shadow: none;
+  border-radius: 14px;
+}
+.metric {
+  border-left-color: color-mix(in oklab, var(--color-rule) 55%, transparent);
+}
+.livefeed li {
+  --flash: 0;
+  background: color-mix(
+    in oklab,
+    var(--color-accent) calc(var(--flash) * 18%),
+    transparent
+  );
+  border-radius: 8px;
+}
+.tchart-line {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tchart-bar {
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.tchart-bar[data-active] {
+  opacity: 1;
+}
+.tchart-hover-glow {
+  opacity: 0.25;
+  pointer-events: none;
+}
+.gauge-tip,
+.score-arc-tip {
+  /* Crisp vector tip marker without raster drop-shadow blur */
+}
+.tchart-end-halo {
+  opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: halo 2.4s var(--ease-out) infinite;
+}
+@keyframes halo {
+  from {
+    transform: scale(0.6);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+.axis-grid {
+  stroke-dasharray: 2 4;
+}
+
+/* ---------- Research + operations furniture ---------- */
+.prompt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip-btn {
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-ink-2);
+  border: 1px solid var(--color-rule);
+  background: transparent;
+}
+.chip-btn:hover:not(:disabled) {
+  color: var(--color-ink);
+  border-color: color-mix(in oklab, var(--color-accent) 45%, transparent);
+  background: var(--color-accent-soft);
+}
+.scanbar {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-accent) 15%, transparent);
+}
+.scanbar::after {
+  content: "";
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--color-accent);
+  animation: scan 1.2s var(--ease-in-out) infinite;
+}
+@keyframes scan {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.ops-rail {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: var(--space-md);
+}
+.ops-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.ops-stage svg {
+  color: var(--color-accent-text);
+}
+.ops-tokens {
+  display: inline-grid;
+  justify-items: end;
+  gap: 5px;
+}
+.ops-bar {
+  display: block;
+  width: 120px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-rule);
+  overflow: hidden;
+}
+.ops-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--color-accent);
+}
+
+/* ---------- CISO ---------- */
+.pulse-gauge {
+  margin: 4px 0 10px -8px;
+}
+.pulse-gauge .gauge {
+  width: 168px;
+}
+.pulse-gauge .gauge-readout strong {
+  font-size: 2.5rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+  .posture {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .posture-threat {
+    grid-column: 1 / -1;
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid
+      color-mix(in oklab, var(--color-rule) 60%, transparent);
+  }
+}
+@media (max-width: 1100px) {
+  .ops-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .posture {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+    padding: 20px;
+  }
+  .gauge {
+    width: 160px;
+    justify-self: center;
+  }
+  .gauge-readout strong {
+    font-size: 2.4rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+:root[data-reduce-motion="true"] .skeleton::after,
+:root[data-reduce-motion="true"] .tchart-end-halo {
+  animation: none;
+}
+:root[data-reduce-motion="true"] .scanbar::after {
+  animation: none;
+  width: 100%;
+}
+
+/* ---------- CaseScoreArc (240deg open-bottom gauge + breakdown) ---------- */
+.score-arc-wrap {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+.score-arc-dial {
+  position: relative;
+  width: 168px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+.score-arc-dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.score-arc-track {
+  fill: none;
+  stroke: var(--color-rule-2, #223044);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.score-arc-fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.score-arc-center {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-top: 8px;
+  line-height: 1.05;
+}
+.score-arc-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 4px;
+}
+.score-arc-center strong {
+  font-family: var(--font-readout);
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+.score-arc-center small {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+.score-arc-breakdown {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.score-arc-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.score-arc-breakdown > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.score-arc-breakdown dt {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.score-arc-breakdown dd {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ---------- StepAreaTimeline ---------- */
+.step-timeline {
+  width: 100%;
+  margin-top: 8px;
+}
+.step-timeline-svg {
+  display: block;
+  overflow: visible;
+}
+.step-timeline-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* ---------- MitreSankeyFlow (Overview Video Screen 7) ---------- */
+.sankey-wrap {
+  display: grid;
+  gap: 12px;
+  max-width: 100%;
+  overflow: hidden;
+}
+.sankey-svg-box {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #070b12;
+  border: 1px solid var(--color-rule);
+  padding: 10px 8px;
+}
+.sankey-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sankey-col-label {
+  font-family: var(--font-outlier);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--color-muted);
+}
+.sankey-tick-major {
+  stroke: #38bdf8;
+  stroke-width: 1.4;
+  opacity: 0.7;
+}
+.sankey-tick-minor {
+  stroke: #223044;
+  stroke-width: 1;
+  opacity: 0.85;
+}
+.sankey-orbit-line {
+  fill: none;
+  stroke: #151e2b;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.sankey-hub-bg {
+  fill: #0b1018;
+  stroke: #14d9c4;
+  stroke-width: 1.4;
+}
+.sankey-hub-num {
+  font-family: var(--font-readout);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--color-ink);
+}
+.sankey-hub-sub {
+  font-family: var(--font-outlier);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  fill: #14d9c4;
+}
+.sankey-link-thin {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+.sankey-link-med {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sankey-ribbon {
+  fill: none;
+  stroke-linecap: round;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.sankey-node-box {
+  fill: #0b1018;
+  stroke: #223044;
+  stroke-width: 1.25;
+}
+.sankey-node-box.is-auto {
+  stroke: rgba(20, 217, 196, 0.55);
+}
+.sankey-node-box.is-esc {
+  stroke: rgba(249, 115, 22, 0.55);
+}
+.sankey-node-box.is-open {
+  stroke: rgba(56, 189, 248, 0.55);
+}
+.sankey-node-val {
+  font-family: var(--font-readout);
+  font-size: 20px;
+  font-weight: 600;
+  fill: var(--color-ink);
+}
+.sankey-node-lbl {
+  font-family: var(--font-outlier);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: var(--color-muted);
+}
+.sankey-open-sev {
+  font-family: var(--font-outlier);
+  font-size: 10px;
+  fill: var(--color-ink-2);
+}
+.sankey-tactic-card {
+  fill: #0b1018;
+  stroke: #151e2b;
+  stroke-width: 1;
+  transition: stroke var(--dur-micro) var(--ease-out);
+}
+.sankey-tactic-card[data-active] {
+  stroke: #38bdf8;
+}
+.sankey-tactic-name {
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--color-ink-2);
+}
+.sankey-tactic-num {
+  font-family: var(--font-outlier);
+  font-size: 11px;
+  font-weight: 600;
+}
+.sankey-tactic-track {
+  fill: #151e2b;
+}
+.sankey-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sankey-foot-title {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.sankey-sev-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sankey-sev-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--color-rule-2);
+  background: #070b12;
+  color: var(--color-ink-2);
+  font-size: var(--text-xs);
+  text-decoration: none;
+}
+.sankey-sev-pill:hover {
+  background: #0f1622;
+  color: var(--color-ink);
+}
+.sankey-sev-pill b {
+  color: var(--color-ink);
+}
+.sankey-sev-code {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-family: var(--font-outlier);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ---------- Detail: 3-card Incident Telemetry Strip + Causality Drawer ---------- */
+.detail-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.detail-tel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  min-width: 0;
+}
+.detail-tel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.detail-tel-eyebrow {
+  font-family: var(--font-outlier);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.detail-sla-grid {
+  display: grid;
+  gap: 10px;
+}
+.detail-sla-metric {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #070b12;
+  border: 1px solid var(--color-rule);
+}
+.detail-sla-metric span {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.detail-sla-metric strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-readout);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.detail-sla-meta {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.detail-sla-meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.detail-sla-meta > div:last-child {
+  border-bottom: 0;
+}
+.detail-sla-meta dt {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.detail-sla-meta dd {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.evidence-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+.inspect-causality-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: var(--text-xs);
+  border-color: rgba(44, 229, 208, 0.38);
+  background: rgba(20, 217, 196, 0.08);
+  color: var(--color-accent-text);
+}
+.inspect-causality-btn:hover:not(:disabled) {
+  background: rgba(20, 217, 196, 0.16);
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* Falcon-Style Right Slide-Over Causality Drawer */
+.causality-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(4, 6, 10, 0.72);
+  display: flex;
+  justify-content: flex-end;
+}
+.causality-drawer {
+  width: min(500px, 100vw);
+  height: 100dvh;
+  background: #080b0f;
+  border-left: 1px solid #223044;
+  box-shadow: var(--shadow-pop);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.causality-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #0b1018;
+  border-bottom: 1px solid var(--color-rule);
+}
+.causality-head h2 {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.causality-close {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 8px;
+}
+.causality-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.causality-block {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #0b1018;
+  border: 1px solid var(--color-rule);
+}
+.causality-block h3 {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.causality-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.causality-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #141029;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: #c4b5fd;
+  font-size: var(--text-xs);
+  text-decoration: none;
+}
+.causality-tag:hover {
+  border-color: #8b5cf6;
+  color: var(--color-ink);
+}
+.causality-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #0b1018;
+  border-top: 1px solid var(--color-rule);
+}
+
+/* ---------- Operations: Collector Health Ring & Throughput Grid ---------- */
+.ops-viz-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.5fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.ops-health-card,
+.ops-throughput-card {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1100px) {
+  .detail-telemetry-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ops-viz-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Route and list loading (shared) ---------- */
+.ledger.is-refreshing {
+  opacity: 0.72;
+  transition: opacity var(--dur-short, 180ms) var(--ease-out, ease-out);
+}
+.route-fallback {
+  display: grid;
+  gap: 20px;
+}
+.route-fallback-head {
+  width: min(320px, 60%);
+  height: 38px;
+  border-radius: 10px;
+}
+.route-fallback-hero {
+  height: 230px;
+  border-radius: 16px;
+}
+.route-fallback-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.route-fallback-row .skeleton {
+  height: 180px;
+  border-radius: 14px;
+}
+.queue-skeleton {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0;
+}
+.queue-skeleton .skeleton {
+  height: 48px;
+  border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+  .route-fallback-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

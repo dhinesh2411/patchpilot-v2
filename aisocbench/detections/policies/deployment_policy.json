@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "policy_id": "default",
+  "description": "Default deployment policy for AISOCBench CQL correlation rules.",
+  "gates": {
+    "schema": { "required": true },
+    "query": { "required": true },
+    "positive_cases": { "required": true },
+    "negative_cases": { "required": true },
+    "backtest": { "required": true, "min_lookback_days": 7 },
+    "operational": { "required": true },
+    "isolation": { "required": true },
+    "policy": { "required": true }
+  },
+  "thresholds": {
+    "min_precision": 0.95,
+    "min_recall": 0.90,
+    "max_alerts_per_hour": 20,
+    "max_new_deployments_per_day": 5,
+    "min_evidence_refs": 1,
+    "min_independent_review": true
+  },
+  "deployment": {
+    "auto_deploy_enabled": false,
+    "shadow_required": true,
+    "canary_required": true,
+    "namespace": "AISOCBENCH",
+    "outcome": "detection",
+    "naming_convention": "AISOCBENCH-{APPLICATION}-{TECHNIQUE}-{RULE_ID}",
+    "max_active_rules_per_app": 50
+  },
+  "rollback": {
+    "auto_rollback_enabled": false,
+    "conditions": [
+      "alerts_per_hour > max_alerts_per_hour * 3",
+      "query_execution_failed",
+      "unauthorized_application_match"
+    ]
+  },
+  "prohibited": {
+    "remediation_actions": true,
+    "endpoint_containment": true,
+    "prevention_policy_modification": true,
+    "unrelated_enterprise_rule_modification": true
+  }
+}

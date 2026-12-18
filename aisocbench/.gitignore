@@ -1,0 +1,46 @@
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db
+data/
+secrets/
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.tsbuildinfo
+artifacts/
+
+.terraform/
+*.tfstate*
+*.tfvars
+
+
+.ruff_cache/
+coverage/
+gha-creds-*.json
+.vite/
+# Cloud credentials and local operator notes must never be committed.
+*-sa.json
+*service-account*.json
+*.pem
+*.key
+agy.txt
+
+# Locally installed agent skills
+.agents/skills/
+.claude/skills/
+skills-lock.json
+deck/
+
+# PatchPilot backend inside this repo (local env, runtime data, venv; example targets stays tracked)
+!patchpilot/secrets/
+patchpilot/secrets/*
+!patchpilot/secrets/targets.example.json
+patchpilot/.venv/
+patchpilot/data/
+patchpilot/logs/
+patchpilot/.env

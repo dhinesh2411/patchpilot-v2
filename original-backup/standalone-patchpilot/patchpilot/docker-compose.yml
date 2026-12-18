@@ -1,0 +1,42 @@
+name: patchpilot
+
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      PATCHPILOT_DATA_DIR: /data
+      PATCHPILOT_MAX_PARALLEL: ${PATCHPILOT_MAX_PARALLEL:-4}
+      PATCHPILOT_AUTOPILOT: ${PATCHPILOT_AUTOPILOT:-0}
+      PATCHPILOT_AUTOPILOT_INTERVAL: ${PATCHPILOT_AUTOPILOT_INTERVAL:-6}
+      AISOCBENCH_API: ${AISOCBENCH_API:-http://host.docker.internal:8000}
+      AISOCBENCH_DB: ${AISOCBENCH_DB:-/neighbours/aisocbench-investigations.db}
+      AGENTIC_SOC_API: ${AGENTIC_SOC_API:-http://host.docker.internal:8010}
+    volumes:
+      - patchpilot_data:/data
+      # Read-only mount of the aisocbench SQLite database (optional; collector treats it as read-only)
+      # - ../aisocbench-main/data/local/investigations.db:/neighbours/aisocbench-investigations.db:ro
+    ports:
+      - "${PATCHPILOT_API_PORT:-8002}:8002"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8002/api/health', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 4s
+      retries: 8
+      start_period: 8s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${PATCHPILOT_CONSOLE_PORT:-8088}:80"
+    restart: unless-stopped
+
+volumes:
+  patchpilot_data:

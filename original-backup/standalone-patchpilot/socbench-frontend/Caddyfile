@@ -1,0 +1,24 @@
+{ 
+  admin off
+  persist_config off
+  auto_https off
+}
+:8080 {
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy no-referrer
+    Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'"
+    Cache-Control "no-store"
+  }
+  handle /api/* {
+    reverse_proxy {$API_UPSTREAM:backend:8000}
+  }
+  handle /healthz {
+    respond "available" 200
+  }
+  handle {
+    root * /srv
+    try_files {path} /index.html
+    file_server
+  }
+}

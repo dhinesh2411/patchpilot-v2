@@ -1,0 +1,9 @@
+**
+!ai-agents/
+!ai-agents/*.py
+!ai-agents/requirements.txt
+!workers/
+!workers/*.mjs
+!workers/package*.json
+!workers/voice/
+!workers/voice/*.mjs

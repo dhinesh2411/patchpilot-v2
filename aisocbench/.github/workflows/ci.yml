@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ai-agents deps
+        run: pip install -r ai-agents/requirements.txt
+      - name: Run ai-agents tests
+        run: python -m pytest ai-agents/tests/ -v
+
+  test-rule-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install jsonschema
+        run: pip install jsonschema
+      - name: Run detection rule schema tests
+        run: python -m pytest detections/tests/ -v
+
+  test-scope-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install backend deps
+        run: pip install -r backend/requirements.txt
+      - name: Run application scope isolation tests
+        run: python -m pytest tests/test_scope_integration.py -v
+
+  test-migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install backend deps
+        run: pip install -r backend/requirements.txt
+      - name: Run migrations on fresh DB
+        run: |
+          python - <<'EOF'
+          import sqlite3, pathlib, sys
+          db = sqlite3.connect(':memory:')
+          db.execute('PRAGMA journal_mode=WAL')
+          migrations = sorted(pathlib.Path('backend/app/migrations').glob('*.sql'))
+          for m in migrations:
+              print(f'Running {m.name}')
+              try:
+                  db.executescript(m.read_text())
+              except Exception as e:
+                  print(f'FAIL: {m.name}: {e}', file=sys.stderr)
+                  sys.exit(1)
+          print(f'All {len(migrations)} migrations applied successfully')
+          EOF

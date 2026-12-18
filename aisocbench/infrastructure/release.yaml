@@ -1,0 +1,17 @@
+services:
+  backend:
+    image: ${BACKEND_IMAGE:?Immutable image required}
+    environment:
+      SOC_SECURE_COOKIES: "1"
+      SOC_PUBLIC_ORIGIN: ${SOC_PUBLIC_ORIGIN:?Provide the HTTPS origin}
+    volumes: ["${SOC_DATA_DIR:?Mount local persistent storage}:/data"]
+  frontend:
+    image: ${FRONTEND_IMAGE:?Immutable image required}
+  worker:
+    image: ${WORKER_IMAGE:?Immutable image required}
+    volumes: ["${SOC_DATA_DIR}:/data"]
+  agent:
+    image: ${AGENT_IMAGE:?Immutable image required}
+  notifier:
+    image: ${NOTIFIER_IMAGE:?Immutable image required}
+    volumes: ["${SOC_DATA_DIR}:/data"]

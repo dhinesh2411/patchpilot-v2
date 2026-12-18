@@ -1,0 +1,204 @@
+# PatchPilot v2 — example live configuration.
+# Copy to config.yaml, fill in real hosts/credentials/tokens (keep secrets in ./secrets or env vars).
+# Defaults: mode=live, dryRun=false. There is NO mock/simulated provider or seeded demo estate.
+
+version: 2
+mode: live                # live only by default. "demo" is reserved for an explicit human-authored demo config (no built-in demo data/UI).
+dryRun: false             # environment-agnostic harness pre-flight switch: true => real discovery/scanning/graph, mutating tools intercepted (works for any target, lab or live)
+dataDir: ./data
+
+llm:
+  provider: openai
+  baseUrl: https://opencode.ai/inference/go/openai/v1   # any OpenAI-compatible /chat/completions endpoint
+  model: deepseek-v4.1-flash
+  apiKeyEnv: PATCHPILOT_V2_LLM_KEY                      # or apiKeyFile: secrets/llm.key
+  # apiKeyFile: secrets/llm.key
+  timeoutSeconds: 180
+  maxRetries: 3
+  # Optional USD prices per 1M tokens for exact cost metrics from real provider-reported usage:
+  # pricingPromptPerM: 0.15
+  # pricingCompletionPerM: 0.60
+
+agent:
+  maxSteps: 80
+  subagentMaxSteps: 40
+  maxDepth: 4
+  maxSubagents: 24
+  maxParallelToolCalls: 4
+  maxParallelAgents: 4
+
+scanner:
+  engine: trivy             # kept for compatibility; `enabled` lists all engines agents may use
+  enabled: [trivy, grype, osv, nuclei, generic]   # trivy: image/rootfs/k8s · grype: image/dir · osv: source lockfiles · nuclei: live web · generic: import-scan
+  trivyPath: trivy          # local binaries (relative/absolute/PATH); each target can override via target.scannerPaths
+  grypePath: grype
+  osvPath: osv-scanner
+  nucleiPath: nuclei
+  # Where each scanner runs (scanners may or may not be installed on this host vs on targets):
+  #   auto   = on the target over SSH when a target is selected, else locally   (recommended)
+  #   local  = always on the PatchPilot host
+  #   remote = always on the selected target (error when no target is given)
+  execution:
+    trivy: auto
+    grype: auto
+    osv: auto
+    nuclei: auto
+  timeoutSeconds: 900
+  extraArgs: []
+
+# Real vulnerability-platform pulls (configure credentials in Settings; secrets stay in files).
+# Agents use: crowdstrike_pull_vulnerabilities, tenable_pull_vulnerabilities,
+#             rapid7_pull_vulnerabilities, qualys_pull_vulnerabilities
+platforms:
+  crowdstrike:
+    enabled: false
+    baseUrl: https://api.crowdstrike.com   # or your Falcon cloud (us-1/us-2/eu-1/us-gov-1)
+    clientId: ""
+    clientSecretFile: secrets/crowdstrike.secret
+    maxResults: 500
+  tenable:
+    enabled: false
+    baseUrl: https://cloud.tenable.com
+    accessKeyFile: secrets/tenable.access
+    secretKeyFile: secrets/tenable.secret
+    maxResults: 500
+  rapid7:
+    enabled: false
+    baseUrl: https://your-insightvm.example.com:3780
+    username: ""
+    passwordFile: secrets/rapid7.password
+    maxResults: 500
+  qualys:
+    enabled: false
+    baseUrl: https://qualysapi.qualys.com
+    username: ""
+    passwordFile: secrets/qualys.password
+    maxResults: 500
+
+# --------------------------------------------------------------------------- real targets (add yours)
+targets:
+  - id: lab-linux-infra-01
+    kind: linux
+    host: 10.20.50.11
+    description: "Ubuntu infra host (nginx/postgres/redis) for OS package patching"
+    tags: [linux, infra]
+    ssh:
+      port: 22
+      username: patchpilot
+      privateKeyFile: secrets/lab-linux-infra-01_ed25519
+      knownHostsFile: secrets/known_hosts
+      useSudo: true
+    trivyPath: /usr/local/bin/trivy
+    scannerPaths:            # optional per-target scanner binary paths (scanners execute over SSH on this target)
+      grype: /usr/local/bin/grype
+      osv: /usr/local/bin/osv-scanner
+      nuclei: /usr/local/bin/nuclei
+    services:
+      - name: nginx
+        url: http://10.20.50.11:80
+        healthPath: /
+
+  - id: lab-web-01
+    kind: docker-host
+    host: 10.20.50.12
+    description: "Docker host running OWASP Juice Shop and other containers"
+    tags: [linux, web, docker]
+    ssh:
+      port: 22
+      username: patchpilot
+      privateKeyFile: secrets/lab-web-01_ed25519
+      knownHostsFile: secrets/known_hosts
+      useSudo: true
+    docker:
+      via: ssh
+    trivyPath: trivy
+    services:
+      - name: juice-shop
+        container: juice-shop
+        url: http://10.20.50.12:3000
+        healthPath: /
+
+  - id: lab-k8s-01
+    kind: kubernetes
+    host: 10.20.50.13
+    description: "k3s single-node cluster with vulnerable Deployments"
+    tags: [linux, kubernetes]
+    ssh:
+      port: 22
+      username: patchpilot
+      privateKeyFile: secrets/lab-k8s-01_ed25519
+      knownHostsFile: secrets/known_hosts
+      useSudo: true
+    kubernetes:
+      kubeconfigFile: /etc/rancher/k3s/k3s.yaml
+      namespace: lab
+    trivyPath: trivy
+    services:
+      - name: juice-shop
+        namespace: lab
+        kind: deployment
+        workload: juice-shop
+        url: http://10.20.50.13:30080
+        healthPath: /
+
+  - id: lab-win-01
+    kind: windows
+    host: 10.20.50.14
+    description: "Windows Server lab VM for Windows Update / KB patching"
+    tags: [windows]
+    winrm:
+      port: 5986
+      useHttps: true
+      username: 'LAB\patchpilot'
+      passwordFile: secrets/lab-win-01.pw
+      transport: ntlm
+      insecureTls: false
+    services:
+      - name: w3svc
+        url: http://10.20.50.14:80
+        healthPath: /
+
+# --------------------------------------------------------------------------- Live webhook ingestion
+# External scanners / CI jobs / platforms POST their raw report (JSON / JSONL / XML) to
+#   POST http://<host>:8012/api/webhooks/ingest?scanner=auto&target_id=<target>
+# with header  X-Webhook-Token: <token>   (or Authorization: Bearer <token>).
+# Generate or set the token in Settings -> Ingestion (stored write-only in secrets/webhook.token).
+webhooks:
+  enabled: true
+  tokenFile: secrets/webhook.token     # optional: token / tokenEnv: PATCHPILOT_WEBHOOK_TOKEN
+  maxPayloadKb: 20480
+  # token: ""                          # prefer Settings -> Ingestion -> Generate token
+
+# --------------------------------------------------------------------------- CI/CD providers (GitHub + GitLab)
+ci:
+  github:
+    enabled: true
+    apiUrl: https://api.github.com
+    tokenEnv: GITHUB_TOKEN            # or tokenFile: secrets/github.token
+    # tokenFile: secrets/github.token
+    sandboxEnabled: true
+    sandboxTimeoutSeconds: 900
+    repositories:
+      - id: lab-juice-shop-gh
+        owner: your-org-or-user
+        name: juice-shop-lab
+        defaultBranch: main
+        enabled: true
+        access: write          # read | write | admin (read-only rejects branch/commit/PR/pipeline writes)
+        # tokenFile: secrets/github-lab-juice-shop-gh.token   # optional per-repo token (overrides provider token)
+        # apiUrl: https://api.github.com                    # optional per-repo API override
+  gitlab:
+    enabled: true
+    apiUrl: https://gitlab.com/api/v4   # or self-hosted e.g. https://gitlab.example.com/api/v4
+    tokenEnv: GITLAB_TOKEN            # or tokenFile: secrets/gitlab.token
+    # tokenFile: secrets/gitlab.token
+    sandboxEnabled: true
+    sandboxTimeoutSeconds: 900
+    repositories:
+      - id: lab-juice-shop-gl
+        projectPath: your-group/juice-shop-lab   # or projectId: 12345678
+        defaultBranch: main
+        enabled: true
+        access: write          # read | write | admin
+        # tokenFile: secrets/gitlab-lab-juice-shop-gl.token  # optional per-repo token
+        # apiUrl: https://gitlab.com/api/v4                  # optional per-repo API override

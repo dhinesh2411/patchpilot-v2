@@ -1,0 +1,19 @@
+[project]
+name = "soc-workbench-api"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["fastapi==0.162.5","uvicorn==0.54.0","argon2-cffi==25.1.0","reportlab==5.1.0","pillow==13.0.0","httpx==0.28.1"]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["migrations/*.sql", "migrations/ATTACK-LICENSE.txt"]
+

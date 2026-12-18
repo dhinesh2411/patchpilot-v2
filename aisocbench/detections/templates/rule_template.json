@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "rule_id": "AISOCBENCH-{APPLICATION}-{TECHNIQUE}-{RULE_ID}",
+  "namespace": "AISOCBENCH",
+  "name": "AISOCBENCH-{APPLICATION}: {Short description of the detection}",
+  "application_id": "{beh|chaos-game|upg|chaos-game-gitlab}",
+  "detection_objective": "Detect {specific attack technique or behaviour} targeting {application}.",
+  "attack_hypothesis": "{Describe the attack scenario and why this pattern is suspicious.}",
+  "cql_query": "/* CQL correlation query scoped to authorized application assets.\n   Must reference application_id or authorized Falcon CID/agent IDs. */\n#event_simpleName=AuthActivityAuditEvent\n| ...",
+  "severity": "high",
+  "mitre_techniques": ["T0000"],
+  "search_window_seconds": 3600,
+  "schedule_cron": "*/15 * * * *",
+  "grouping_fields": ["UserName", "RemoteIP"],
+  "threshold_count": 1,
+  "suppression_seconds": 0,
+  "required_fields": [],
+  "evidence_refs": [],
+  "potential_fp_sources": "{Describe legitimate activities that could match this rule.}",
+  "rollback_strategy": "Disable rule via PATCH /correlation-rules/entities/rules/v1 with enabled=false.",
+  "rule_version": 1,
+  "rule_owner": "aisocbench",
+  "auto_deploy_eligible": false,
+  "outcome": "detection",
+  "prohibited": {
+    "remediation": false,
+    "containment": false,
+    "prevention_policy": false
+  }
+}

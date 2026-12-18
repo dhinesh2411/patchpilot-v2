@@ -1,0 +1,139 @@
+name: soc-workbench
+x-private: &private
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+services:
+  backend:
+    <<: *private
+    build: ./backend
+    volumes: [state:/data, ./secrets/backend:/run/backend:ro, ./secrets/shared:/run/shared:ro]
+    environment:
+      SOC_VOICE_CALLBACKS_FILE: ${SOC_VOICE_CALLBACKS_FILE:-}
+      SOC_RESEARCH_AGENTS_FILE: ${SOC_RESEARCH_AGENTS_FILE:-}
+      SOC_RESEARCH_AGENT_ORIGIN: http://agent:8081
+      SOC_AI_MODEL: ${SOC_AI_MODEL:-}
+      SOC_AGENT_TOKEN: ${SOC_AGENT_TOKEN:-}
+      SOC_AGENT_TOKEN_FILE: ${SOC_BACKEND_AGENT_TOKEN_FILE:-${SOC_WORKER_TOKEN_FILE:-}}
+      SOC_RESEARCH_ROLES: ${SOC_RESEARCH_ROLES:-}
+      SOC_INTEL_PROVIDERS_FILE: ${SOC_INTEL_PROVIDERS_FILE:-}
+      SOC_SMTP_HOST: ${SOC_SMTP_HOST:-}
+      SOC_METRICS_TOKEN_FILE: ${SOC_METRICS_TOKEN_FILE:-}
+      SOC_MAIL_FROM: ${SOC_MAIL_FROM:-}
+      SOC_SMTP_USER: ${SOC_SMTP_USER:-}
+      SOC_SMTP_PASSWORD_FILE: ${SOC_SMTP_PASSWORD_FILE:-}
+      SOC_DB: /data/investigations.db
+      SOC_PUBLIC_ORIGIN: ${SOC_PUBLIC_ORIGIN:-http://127.0.0.1:4192}
+      SOC_SECURE_COOKIES: ${SOC_SECURE_COOKIES:-0}
+      SOC_INGEST_TOKEN: ${SOC_INGEST_TOKEN:-}
+      SOC_INGEST_TOKEN_FILE: ${SOC_INGEST_TOKEN_FILE:-}
+      SOC_INGEST_TENANT: ${SOC_INGEST_TENANT:-}
+      SOC_DETECTION_THRESHOLD: ${SOC_DETECTION_THRESHOLD:-}
+  frontend:
+    <<: *private
+    build: ./frontend
+    depends_on: {backend: {condition: service_healthy}}
+    ports: ["127.0.0.1:4192:8080"]
+  agent:
+    <<: *private
+    build: {context: ., dockerfile: ai-agents/Dockerfile}
+    environment:
+      SOC_AI_MODEL: ${SOC_AI_MODEL:-}
+      SOC_AI_BASE_URL: ${SOC_AI_BASE_URL:-}
+      SOC_OLLAMA_URL: ${SOC_OLLAMA_URL:-}
+      SOC_MODEL_CATALOG: ${SOC_MODEL_CATALOG:-}
+      SOC_MODEL_CATALOG_FILE: ${SOC_MODEL_CATALOG_FILE:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_API_KEY_FILE: ${OPENAI_API_KEY_FILE:-}
+      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS:-}
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-}
+      GOOGLE_CLOUD_LOCATION: ${GOOGLE_CLOUD_LOCATION:-}
+      SOC_AGENT_TOKEN: ${SOC_AGENT_TOKEN:-}
+      SOC_AGENT_TOKEN_FILE: ${SOC_AGENT_TOKEN_FILE:-}
+      # Vertex AI (SOC_AI_PROVIDER=vertex): the service-account key is mounted read-only from ./secrets/agent and is
+      # never copied into the image. Host-side GOOGLE_APPLICATION_CREDENTIALS paths are deliberately not passed through.
+      SOC_AI_PROVIDER: ${SOC_AI_PROVIDER:-}
+      SOC_VERTEX_PROJECT: ${SOC_VERTEX_PROJECT:-${GOOGLE_CLOUD_PROJECT:-}}
+      SOC_VERTEX_LOCATION: ${SOC_VERTEX_LOCATION:-${GOOGLE_CLOUD_LOCATION:-global}}
+      SOC_VERTEX_CREDENTIALS_FILE: ${SOC_VERTEX_CREDENTIALS_FILE:-}
+    volumes: [./secrets/agent:/run/agent:ro]
+  worker:
+    <<: *private
+    build: {context: ., dockerfile: workers/Dockerfile}
+    depends_on: {backend: {condition: service_healthy}, agent: {condition: service_healthy}}
+    volumes: [state:/data, ./secrets/worker:/run/worker:ro, ./secrets/shared:/run/shared:ro]
+    environment:
+      SOC_DB: /data/investigations.db
+      SOC_AI_MODEL: ${SOC_AI_MODEL:-}
+      SOC_AGENT_ORIGIN: http://agent:8081
+      SOC_AGENT_TOKEN: ${SOC_AGENT_TOKEN:-}
+      SOC_AGENT_TOKEN_FILE: ${SOC_WORKER_TOKEN_FILE:-}
+      SOC_VOICE_ROUTES_FILE: ${SOC_VOICE_ROUTES_FILE:-}
+      SOC_WORKER_SOURCES_FILE: ${SOC_WORKER_SOURCES_FILE:-}
+      SOC_WORKER_SOURCES_AUTO_FILE: /run/worker/sources.json
+      SOC_INGEST_TENANT: ${SOC_INGEST_TENANT:-}
+  crowdstrike:
+    # Read-only Falcon alerts connector. It shares the worker's network namespace so it can stay bound to loopback and the
+    # worker reaches it at http://127.0.0.1:4181/mcp (worker sources only accept https or loopback http).
+    <<: *private
+    profiles: [crowdstrike]
+    build: ./integrations/crowdstrike
+    network_mode: service:worker
+    depends_on: [worker]
+    volumes: [./secrets/crowdstrike:/run/crowdstrike:ro, ./secrets/shared:/run/shared:ro]
+    environment:
+      FALCON_BASE_URL: ${FALCON_BASE_URL:-${CS_BASE_URL:-https://api.crowdstrike.com}}
+      FALCON_MEMBER_CID: ${FALCON_MEMBER_CID:-}
+      FALCON_CLIENT_ID_FILE: /run/crowdstrike/client-id
+      FALCON_CLIENT_SECRET_FILE: /run/crowdstrike/client-secret
+      CS_MCP_TOKEN_FILE: /run/shared/cs-mcp.token
+      CROWDSTRIKE_LOOKBACK_HOURS: ${CROWDSTRIKE_LOOKBACK_HOURS:-${CS_LOOKBACK_HOURS:-24}}
+      CROWDSTRIKE_POLL_INTERVAL_SECONDS: ${CROWDSTRIKE_POLL_INTERVAL_SECONDS:-60}
+      CROWDSTRIKE_EVENT_STREAM_ENABLED: ${CROWDSTRIKE_EVENT_STREAM_ENABLED:-false}
+      CROWDSTRIKE_EVENT_STREAM_APP_ID: ${CROWDSTRIKE_EVENT_STREAM_APP_ID:-aisocbench}
+      CROWDSTRIKE_REQUEST_TIMEOUT_SECONDS: ${CROWDSTRIKE_REQUEST_TIMEOUT_SECONDS:-30}
+      CROWDSTRIKE_MAX_RETRIES: ${CROWDSTRIKE_MAX_RETRIES:-3}
+      CROWDSTRIKE_READ_ONLY: ${CROWDSTRIKE_READ_ONLY:-true}
+      CS_ALERT_FILTER: ${CS_ALERT_FILTER:-}
+      CS_PRODUCTS: ${CS_PRODUCTS:-}
+  falcon-mcp:
+    # Official CrowdStrike Falcon MCP server for L1/L2/L3 context. Read-only (--read-only plus a --tools allowlist), bound
+    # to loopback inside the worker's network namespace; credentials come from secret files, not compose variables.
+    <<: *private
+    profiles: [crowdstrike-mcp]
+    image: quay.io/crowdstrike/falcon-mcp:${FALCON_MCP_IMAGE_TAG:-0.20.2}
+    network_mode: service:worker
+    depends_on: [worker]
+    volumes: [./secrets/crowdstrike:/run/crowdstrike:ro, ./secrets/shared:/run/shared:ro]
+    environment:
+      FALCON_BASE_URL: ${FALCON_BASE_URL:-${CS_BASE_URL:-https://api.crowdstrike.com}}
+      FALCON_MEMBER_CID: ${FALCON_MEMBER_CID:-}
+      FALCON_MCP_READ_ONLY: "true"
+      FALCON_MCP_USER_AGENT_COMMENT: aisocbench
+    entrypoint:
+      - /bin/sh
+      - -c
+      - >-
+        FALCON_CLIENT_ID="$$(cat /run/crowdstrike/client-id)"
+        FALCON_CLIENT_SECRET="$$(cat /run/crowdstrike/client-secret)"
+        FALCON_MCP_API_KEY="$$(cat /run/shared/falcon-mcp.key)"
+        exec falcon-mcp "$$@"
+      - falcon-mcp
+    command: [--transport, streamable-http, --host, 127.0.0.1, --port, "4182", --read-only,
+              --modules, "detections,hosts,intel,spotlight",
+              --tools, "falcon_search_hosts,falcon_get_detection_details,falcon_search_detections,falcon_search_indicators,falcon_search_vulnerabilities"]
+  notifier:
+    <<: *private
+    profiles: [notifications]
+    build: ./integrations
+    depends_on: {backend: {condition: service_healthy}}
+    volumes: [state:/data, ./secrets/notifications:/run/notifications:ro]
+    environment:
+      SOC_DB: /data/investigations.db
+      SOC_NOTIFICATION_ROUTES_FILE: ${SOC_NOTIFICATION_ROUTES_FILE-/run/notifications/routes.json}
+      SOC_JIRA_BINDINGS_FILE: ${SOC_JIRA_BINDINGS_FILE:-}
+volumes:
+  state:
+

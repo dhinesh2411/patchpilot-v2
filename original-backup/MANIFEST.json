@@ -1,0 +1,1596 @@
+{
+  "backupOf": "original PatchPilot setup (standalone project + integrated backend + SOCBench Patch Management frontend integration)",
+  "createdFrom": [
+    {
+      "area": "standalone-patchpilot",
+      "source": "C:\\Users\\2636676\\Downloads\\patchpilot",
+      "files": 224,
+      "bytes": 3859723
+    },
+    {
+      "area": "integrated-patchpilot",
+      "source": "C:\\Users\\2636676\\Downloads\\aisocbench-main\\patchpilot",
+      "files": 29,
+      "bytes": 498250
+    },
+    {
+      "area": "socbench-frontend-integration",
+      "source": "C:\\Users\\2636676\\Downloads\\aisocbench-main\\frontend",
+      "files": 7,
+      "bytes": 153555
+    }
+  ],
+  "excluded": [
+    ".venv/",
+    "__pycache__/",
+    ".pytest_cache/",
+    "data/ (runtime DBs)",
+    "logs/",
+    "node_modules/",
+    ".env (actual secrets; .env.example included)",
+    "secrets/targets.json (actual credentials; targets.example.json included)",
+    "*.pyc/*.pyo"
+  ],
+  "files": [
+    {
+      "area": "standalone-patchpilot",
+      "path": ".env.example",
+      "size": 4222,
+      "sha256": "f923e17d73744b8d7f144eb25dad88afb19a4615a3b6bc4f0d1cc281696657d1"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": ".gitignore",
+      "size": 128,
+      "sha256": "ce6b31e7de6ecb545f8f781701581d5cde69a89b40b668a375392dbf4803a98f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "aisocbench-integration/frontend/src/main.tsx",
+      "size": 10824,
+      "sha256": "df4a0884593400bb32e87a9010e6363e264dfef87a43e56b1fc12e94c34ba087"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "aisocbench-integration/frontend/src/patchmanagement.css",
+      "size": 28460,
+      "sha256": "2e014a4588f46a047699d695b292907164464aab74ee82975c79cb817774c0d3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "aisocbench-integration/frontend/src/PatchManagement.tsx",
+      "size": 88445,
+      "sha256": "32873532cee4c1cceac3d5a96b2f9e5ed952c0952ed39acd71c3b779eed714f3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "aisocbench-integration/frontend/src/patchpilot.ts",
+      "size": 1648,
+      "sha256": "86bfa496c89fee141b0ee579f5a133e8fb441c5e5edbca55b8f339fd022262fe"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "aisocbench-integration/frontend/src/ui/nav.ts",
+      "size": 6816,
+      "sha256": "6b36adbb37642c6f3dd8fe0136a874e6ebf7aadd8f64b9939a343cf3671ede12"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "aisocbench-integration/frontend/tests/nav.test.ts",
+      "size": 4110,
+      "sha256": "76355b8025b9890d5b1d28e606eb09cb06b5e3685e3aecee0f7f6c5fb3efbcd1"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "aisocbench-integration/README.md",
+      "size": 2216,
+      "sha256": "2fb80f1158cd8f729dbef50d2f2d466a20ea44ee55f6a29133b610a60ea44909"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "ARCHITECTURE.md",
+      "size": 12625,
+      "sha256": "ee85a97d2128c12b34d24fedd336e08e41cf6c2e68c234be845a23d2337d9759"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/adapters.py",
+      "size": 19064,
+      "sha256": "db0608715f07c69e7389a9e77465151099add47259ff0ac5c1bca7f218f233ca"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/collector.py",
+      "size": 16059,
+      "sha256": "0a5bb573c64469b1ece273d88bf69b17b8795626b7da20e3fdadad1a70cc1b00"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/config.py",
+      "size": 2720,
+      "sha256": "df1fe29944cdb8ebede08931b5b2fefaea2511a2cd05c04a021a1e1f76d62e9e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/db.py",
+      "size": 9691,
+      "sha256": "cd19897528892f39bf9caa2f5cc448a7baaa57c614d8fca6a6f9b05b3238dbb7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/llm.py",
+      "size": 29771,
+      "sha256": "4deb6f71ef1da0d160172fbaea134d983aa12d198faf2b60396189dedfc7fe73"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/main.py",
+      "size": 48677,
+      "sha256": "e78311125f32b341b630b6232cf89cc667e4f64070b649bfaa68d5d99bd5edd8"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/orchestrator.py",
+      "size": 73525,
+      "sha256": "ac918293a1c8d5cc1ca40bc1029aeb8cbd2848a8153de058c942aeaed17ed1ba"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/patch_intel.py",
+      "size": 6394,
+      "sha256": "92056529d457c374332b73c34f9401c1433876380ad4884bd0656f2e5267156e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/policy_engine.py",
+      "size": 7997,
+      "sha256": "915ef61baf8e16de9d745f89c9db068f41b0c01921cc30a77bf1ffaa4daa96b6"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/remote.py",
+      "size": 62682,
+      "sha256": "b06ec74b19a98b9e10b6b63abbf25ee7485a999be61c5f92d7258f18fabdfdca"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/report.py",
+      "size": 19202,
+      "sha256": "9a6faaf635143a7bc6819ebf6201cb18f739423fb1c03fb0d2087095c7d1b099"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/scoring.py",
+      "size": 5082,
+      "sha256": "cee556696db43a9805561f1f12b49161ab635753eb9e1aa3869b6f5e72bf1756"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/seed.py",
+      "size": 30466,
+      "sha256": "42b40c715267c590a46aac3a347c76db0c52089f76087695a599c54727478b0f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/app/transport.py",
+      "size": 9233,
+      "sha256": "c02aadfff0fe4d06c39afb4f1c713e5fc6a9710233c1b4bad80db0aa1e2143d3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/Dockerfile",
+      "size": 643,
+      "sha256": "f3362a594f3ec3c36104604748eb06390ebd3f35814f019766093723c0b80d3c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/requirements.txt",
+      "size": 247,
+      "sha256": "6dbebe81841b24f1b133ef5622ffe4115aaffd561360c2636d77b594a25dfbd6"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/tests/conftest.py",
+      "size": 3518,
+      "sha256": "fa539c0131b5f3dbf1d2598b7d6c0b25c1e6275b07e8cb04e10b33f83fe499b7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/tests/test_api.py",
+      "size": 21473,
+      "sha256": "32042ea8f2c0ac039f606c3d8542167595c43a464b9dc4183ea38b4e170dd520"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/tests/test_llm.py",
+      "size": 22407,
+      "sha256": "8c823efbddd20e32ba47f01400a9f905f25bd649ab8803328916bf8acd5ab453"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/tests/test_pipeline.py",
+      "size": 23687,
+      "sha256": "f6d2e0579c0cda245f6e801a5f0158cd01ceb5c1fe52d0683ebb4abe1a6d2b1f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "backend/tests/test_real_transport.py",
+      "size": 26250,
+      "sha256": "7e9f65f3521fe5cf165a1cdaac9254fc99bbdcd4c9937ba66227bb9fc83ec348"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "docker-compose.yml",
+      "size": 1433,
+      "sha256": "66dac05a91fde349f4de42c407d9879bd31596c928fee8c409408ca7efc2d577"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/dist/assets/index-C28hnFrZ.js",
+      "size": 268353,
+      "sha256": "98b427e50457e21321a990086d08a18dd280ed7a2772694ee1cb4db440e9fbdd"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/dist/assets/index-CMRm0hHY.css",
+      "size": 47072,
+      "sha256": "507d07d1cebc4752cbadfde28e3bdbec335d53cbb1ba4bb0ec24babddcf6bc56"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/dist/index.html",
+      "size": 1149,
+      "sha256": "373a61e6dac5573698ce62d68c7978c1afc1d8ff942e7a13980099febc5b5b9d"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/Dockerfile",
+      "size": 277,
+      "sha256": "9a970d4fae8b9b6a5bd0026bba61507e27aa6cc33002726cab38b9b1c46ff698"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/index.html",
+      "size": 1051,
+      "sha256": "909ae3c96939e9343e73867d02076882eb67eaa253e77a4184a928657f70d4cf"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/nginx.conf",
+      "size": 693,
+      "sha256": "2369b414ceeca17ee0e6a8f16c8bf1e1899a039b90fd07573fa918250027225f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/package-lock.json",
+      "size": 63180,
+      "sha256": "fc62d6eec508755b4f2f9a24928a6f5f5e1349e26f94c4e91e64c72c51d974ed"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/package.json",
+      "size": 533,
+      "sha256": "acb06984044ae25909d76c93710786ae96cb03cdba18bb13d655414cc32262f5"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/api.ts",
+      "size": 1969,
+      "sha256": "7f233957315d9a1505b3bf2aef274871f2e33c023dde1ded13c7c95572f5355e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/App.tsx",
+      "size": 12426,
+      "sha256": "44d8adf266dd163c23ca8ddd9910343aaffbe6424c8eb1e0f4924030a67ab2e5"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/FindingDrawer.tsx",
+      "size": 20305,
+      "sha256": "09bb675f57037b2ee04e92fdd046295f27403bf8b449b8354840300a81cbc072"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/main.tsx",
+      "size": 235,
+      "sha256": "a85c901d00b446ca1bea89b9c224a53d1075c52995933ede6d7ac1d9d2060891"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/pages/Agents.tsx",
+      "size": 9282,
+      "sha256": "11ffe240687cf7d8c830ea3eab693e48d4674e70f036b6e274f78f546bd39774"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/pages/Approvals.tsx",
+      "size": 7471,
+      "sha256": "05923742779d4094e3ca5bc8cf085c03d8cb2d7da23c7bd78a002582d7f0bb2a"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/pages/Audit.tsx",
+      "size": 5832,
+      "sha256": "a58e859917989d17663e59272253716caa0f0ea32a64ced151a7f91a779fb50e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/pages/Compliance.tsx",
+      "size": 9456,
+      "sha256": "f686b16761e9f73b91ed3a7687135a3f78693a5dbcf8c17507900d7184ce9eb5"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/pages/Integrations.tsx",
+      "size": 10662,
+      "sha256": "3937d92d20c3555fa85ad2afd5261e8203a973f0a0e2598a0afe25238ed8ba10"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/pages/Overview.tsx",
+      "size": 11208,
+      "sha256": "86f5d5a4d21deebc47e4fec8cf2fb95b63dfdb1d3cdb450e1a11dad2e220e7b5"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/pages/Patches.tsx",
+      "size": 6455,
+      "sha256": "d832759267bb0d454d8f80108af825e2f8f790e2e566fb1c9c3d0b985f393b3c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/pages/Policies.tsx",
+      "size": 12318,
+      "sha256": "7f42b92bbd9a7303ae6202529787681af7badeb77be3c7857ea86959a4e757a3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/pages/Vulnerabilities.tsx",
+      "size": 8723,
+      "sha256": "27fb17c6d6d6ee8c573b5364bb2720284a396eb278960bcae82189e30c12c5c0"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/styles.css",
+      "size": 57105,
+      "sha256": "709153511cc16c4339016e4c03f933b848bf5a83bb69c1088992b5e14bb471fa"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/src/ui.tsx",
+      "size": 10091,
+      "sha256": "b00ca057ba5770d628882a1973138d776055a8991017317cf582c3fd623beaf3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/tsconfig.json",
+      "size": 510,
+      "sha256": "83672d2660de080f79e2f9db04811760bc2b1ae475c3c6da33662e6b0de5a94c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "frontend/vite.config.ts",
+      "size": 553,
+      "sha256": "85595380d08ddfca3422cf5078e5f7dbe4602d6a5c5d6928bb4588e6ee893169"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "INTEGRATION_GUIDE.md",
+      "size": 29716,
+      "sha256": "ba8b8467a9430fba0387cb3cd2515ceb7868d764d81b16b21d5a51b09c39fe84"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/.env.example",
+      "size": 3480,
+      "sha256": "381142fc7fbc9ef359032c78f590e1794239f55a17ed8d41465ffdec150d458d"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/.gitignore",
+      "size": 128,
+      "sha256": "ce6b31e7de6ecb545f8f781701581d5cde69a89b40b668a375392dbf4803a98f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/aisocbench-integration/frontend/src/main.tsx",
+      "size": 10824,
+      "sha256": "df4a0884593400bb32e87a9010e6363e264dfef87a43e56b1fc12e94c34ba087"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/aisocbench-integration/frontend/src/patchmanagement.css",
+      "size": 28460,
+      "sha256": "2e014a4588f46a047699d695b292907164464aab74ee82975c79cb817774c0d3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/aisocbench-integration/frontend/src/PatchManagement.tsx",
+      "size": 88445,
+      "sha256": "32873532cee4c1cceac3d5a96b2f9e5ed952c0952ed39acd71c3b779eed714f3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/aisocbench-integration/frontend/src/patchpilot.ts",
+      "size": 1648,
+      "sha256": "86bfa496c89fee141b0ee579f5a133e8fb441c5e5edbca55b8f339fd022262fe"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/aisocbench-integration/frontend/src/ui/nav.ts",
+      "size": 6816,
+      "sha256": "6b36adbb37642c6f3dd8fe0136a874e6ebf7aadd8f64b9939a343cf3671ede12"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/aisocbench-integration/frontend/tests/nav.test.ts",
+      "size": 4110,
+      "sha256": "76355b8025b9890d5b1d28e606eb09cb06b5e3685e3aecee0f7f6c5fb3efbcd1"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/aisocbench-integration/README.md",
+      "size": 1827,
+      "sha256": "cf6e9e83e5abc36604730a1f0ea2956650375857b891a52dde1149f461f97b05"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/ARCHITECTURE.md",
+      "size": 12625,
+      "sha256": "ee85a97d2128c12b34d24fedd336e08e41cf6c2e68c234be845a23d2337d9759"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/adapters.py",
+      "size": 19064,
+      "sha256": "db0608715f07c69e7389a9e77465151099add47259ff0ac5c1bca7f218f233ca"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/collector.py",
+      "size": 16059,
+      "sha256": "0a5bb573c64469b1ece273d88bf69b17b8795626b7da20e3fdadad1a70cc1b00"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/config.py",
+      "size": 2291,
+      "sha256": "8b46239c099f94667cb39acbc0b5a843c1a1327a5febd27f707707770b21d1e7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/db.py",
+      "size": 9691,
+      "sha256": "cd19897528892f39bf9caa2f5cc448a7baaa57c614d8fca6a6f9b05b3238dbb7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/llm.py",
+      "size": 25132,
+      "sha256": "c3f9f45102d5e382ca6f8d07180e2274b1b3982c2bde0f360f8bb1987a3ac3b4"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/main.py",
+      "size": 48677,
+      "sha256": "e78311125f32b341b630b6232cf89cc667e4f64070b649bfaa68d5d99bd5edd8"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/orchestrator.py",
+      "size": 73525,
+      "sha256": "ac918293a1c8d5cc1ca40bc1029aeb8cbd2848a8153de058c942aeaed17ed1ba"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/patch_intel.py",
+      "size": 6394,
+      "sha256": "92056529d457c374332b73c34f9401c1433876380ad4884bd0656f2e5267156e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/policy_engine.py",
+      "size": 7997,
+      "sha256": "915ef61baf8e16de9d745f89c9db068f41b0c01921cc30a77bf1ffaa4daa96b6"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/remote.py",
+      "size": 62682,
+      "sha256": "b06ec74b19a98b9e10b6b63abbf25ee7485a999be61c5f92d7258f18fabdfdca"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/report.py",
+      "size": 19202,
+      "sha256": "9a6faaf635143a7bc6819ebf6201cb18f739423fb1c03fb0d2087095c7d1b099"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/scoring.py",
+      "size": 5082,
+      "sha256": "cee556696db43a9805561f1f12b49161ab635753eb9e1aa3869b6f5e72bf1756"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/seed.py",
+      "size": 30466,
+      "sha256": "42b40c715267c590a46aac3a347c76db0c52089f76087695a599c54727478b0f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/app/transport.py",
+      "size": 9233,
+      "sha256": "c02aadfff0fe4d06c39afb4f1c713e5fc6a9710233c1b4bad80db0aa1e2143d3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/Dockerfile",
+      "size": 643,
+      "sha256": "f3362a594f3ec3c36104604748eb06390ebd3f35814f019766093723c0b80d3c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/requirements.txt",
+      "size": 247,
+      "sha256": "6dbebe81841b24f1b133ef5622ffe4115aaffd561360c2636d77b594a25dfbd6"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/tests/conftest.py",
+      "size": 3518,
+      "sha256": "fa539c0131b5f3dbf1d2598b7d6c0b25c1e6275b07e8cb04e10b33f83fe499b7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/tests/test_api.py",
+      "size": 21473,
+      "sha256": "32042ea8f2c0ac039f606c3d8542167595c43a464b9dc4183ea38b4e170dd520"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/tests/test_llm.py",
+      "size": 16878,
+      "sha256": "050669e178315e7186a255a7e8b695b68a4673efd462d31c0ecd0a040dc49a9d"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/tests/test_pipeline.py",
+      "size": 23687,
+      "sha256": "f6d2e0579c0cda245f6e801a5f0158cd01ceb5c1fe52d0683ebb4abe1a6d2b1f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/backend/tests/test_real_transport.py",
+      "size": 26250,
+      "sha256": "7e9f65f3521fe5cf165a1cdaac9254fc99bbdcd4c9937ba66227bb9fc83ec348"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/docker-compose.yml",
+      "size": 1433,
+      "sha256": "66dac05a91fde349f4de42c407d9879bd31596c928fee8c409408ca7efc2d577"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/dist/assets/index-C28hnFrZ.js",
+      "size": 268353,
+      "sha256": "98b427e50457e21321a990086d08a18dd280ed7a2772694ee1cb4db440e9fbdd"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/dist/assets/index-CMRm0hHY.css",
+      "size": 47072,
+      "sha256": "507d07d1cebc4752cbadfde28e3bdbec335d53cbb1ba4bb0ec24babddcf6bc56"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/dist/index.html",
+      "size": 1149,
+      "sha256": "373a61e6dac5573698ce62d68c7978c1afc1d8ff942e7a13980099febc5b5b9d"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/Dockerfile",
+      "size": 277,
+      "sha256": "9a970d4fae8b9b6a5bd0026bba61507e27aa6cc33002726cab38b9b1c46ff698"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/index.html",
+      "size": 1051,
+      "sha256": "909ae3c96939e9343e73867d02076882eb67eaa253e77a4184a928657f70d4cf"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/nginx.conf",
+      "size": 693,
+      "sha256": "2369b414ceeca17ee0e6a8f16c8bf1e1899a039b90fd07573fa918250027225f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/package-lock.json",
+      "size": 63180,
+      "sha256": "fc62d6eec508755b4f2f9a24928a6f5f5e1349e26f94c4e91e64c72c51d974ed"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/package.json",
+      "size": 533,
+      "sha256": "acb06984044ae25909d76c93710786ae96cb03cdba18bb13d655414cc32262f5"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/api.ts",
+      "size": 1969,
+      "sha256": "7f233957315d9a1505b3bf2aef274871f2e33c023dde1ded13c7c95572f5355e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/App.tsx",
+      "size": 12426,
+      "sha256": "44d8adf266dd163c23ca8ddd9910343aaffbe6424c8eb1e0f4924030a67ab2e5"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/FindingDrawer.tsx",
+      "size": 20305,
+      "sha256": "09bb675f57037b2ee04e92fdd046295f27403bf8b449b8354840300a81cbc072"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/main.tsx",
+      "size": 235,
+      "sha256": "a85c901d00b446ca1bea89b9c224a53d1075c52995933ede6d7ac1d9d2060891"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/pages/Agents.tsx",
+      "size": 9282,
+      "sha256": "11ffe240687cf7d8c830ea3eab693e48d4674e70f036b6e274f78f546bd39774"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/pages/Approvals.tsx",
+      "size": 7471,
+      "sha256": "05923742779d4094e3ca5bc8cf085c03d8cb2d7da23c7bd78a002582d7f0bb2a"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/pages/Audit.tsx",
+      "size": 5832,
+      "sha256": "a58e859917989d17663e59272253716caa0f0ea32a64ced151a7f91a779fb50e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/pages/Compliance.tsx",
+      "size": 9456,
+      "sha256": "f686b16761e9f73b91ed3a7687135a3f78693a5dbcf8c17507900d7184ce9eb5"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/pages/Integrations.tsx",
+      "size": 10662,
+      "sha256": "3937d92d20c3555fa85ad2afd5261e8203a973f0a0e2598a0afe25238ed8ba10"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/pages/Overview.tsx",
+      "size": 11208,
+      "sha256": "86f5d5a4d21deebc47e4fec8cf2fb95b63dfdb1d3cdb450e1a11dad2e220e7b5"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/pages/Patches.tsx",
+      "size": 6455,
+      "sha256": "d832759267bb0d454d8f80108af825e2f8f790e2e566fb1c9c3d0b985f393b3c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/pages/Policies.tsx",
+      "size": 12318,
+      "sha256": "7f42b92bbd9a7303ae6202529787681af7badeb77be3c7857ea86959a4e757a3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/pages/Vulnerabilities.tsx",
+      "size": 8723,
+      "sha256": "27fb17c6d6d6ee8c573b5364bb2720284a396eb278960bcae82189e30c12c5c0"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/styles.css",
+      "size": 57105,
+      "sha256": "709153511cc16c4339016e4c03f933b848bf5a83bb69c1088992b5e14bb471fa"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/src/ui.tsx",
+      "size": 10091,
+      "sha256": "b00ca057ba5770d628882a1973138d776055a8991017317cf582c3fd623beaf3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/tsconfig.json",
+      "size": 510,
+      "sha256": "83672d2660de080f79e2f9db04811760bc2b1ae475c3c6da33662e6b0de5a94c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/frontend/vite.config.ts",
+      "size": 553,
+      "sha256": "85595380d08ddfca3422cf5078e5f7dbe4602d6a5c5d6928bb4588e6ee893169"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/INTEGRATION_GUIDE.md",
+      "size": 29716,
+      "sha256": "ba8b8467a9430fba0387cb3cd2515ceb7868d764d81b16b21d5a51b09c39fe84"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/README.md",
+      "size": 24696,
+      "sha256": "85db60ec2d7a1bcebf5667599f1396de84944696f7c777231ac86aa8cfe2106a"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/scripts/add_linux_target.ps1",
+      "size": 4144,
+      "sha256": "aa04d0e85b6f5adea654b603b9fafb2670465cb0f39e0538cc3d4506b01d5f1c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/scripts/check_targets.py",
+      "size": 3521,
+      "sha256": "9c5bd3056129bcb5724b5e686153017e414117a79ee4549f8c9cb5f49b2af44b"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/scripts/linux_setup.sh",
+      "size": 7693,
+      "sha256": "c2284d45297a75119068068a9d581ff66512822de6df54b0a7d0df928749d636"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/scripts/run_local.ps1",
+      "size": 4306,
+      "sha256": "a9c6e63f29519b079e5ce50f7891fc0d4693eb513692432167c8ff7e957308a7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/scripts/trivy_push.py",
+      "size": 7723,
+      "sha256": "9b95ad5922a87bffdba0f99880dc6c94cf930560a56061deaecdb39a89327bb0"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "patchpilot/secrets/targets.example.json",
+      "size": 533,
+      "sha256": "9a185989b3295e0954e5337dc8641a9d2228f544ce6eda5bc4f69dd8f6506e4f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "README.md",
+      "size": 25033,
+      "sha256": "2c1c45cf8c4ff1d00eeeee2d084c01465d1fe3d369e77a470b50f5bbde8a56f2"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "scripts/add_linux_target.ps1",
+      "size": 4144,
+      "sha256": "aa04d0e85b6f5adea654b603b9fafb2670465cb0f39e0538cc3d4506b01d5f1c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "scripts/check_targets.py",
+      "size": 3521,
+      "sha256": "9c5bd3056129bcb5724b5e686153017e414117a79ee4549f8c9cb5f49b2af44b"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "scripts/linux_setup.sh",
+      "size": 7693,
+      "sha256": "c2284d45297a75119068068a9d581ff66512822de6df54b0a7d0df928749d636"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "scripts/run_local.ps1",
+      "size": 4306,
+      "sha256": "a9c6e63f29519b079e5ce50f7891fc0d4693eb513692432167c8ff7e957308a7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "scripts/trivy_push.py",
+      "size": 7723,
+      "sha256": "9b95ad5922a87bffdba0f99880dc6c94cf930560a56061deaecdb39a89327bb0"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "secrets/targets.example.json",
+      "size": 533,
+      "sha256": "9a185989b3295e0954e5337dc8641a9d2228f544ce6eda5bc4f69dd8f6506e4f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/.dockerignore",
+      "size": 30,
+      "sha256": "c6801c7bd241b287f26690b87161ca96fff52bb542b13f17e7ef87e4a4f7837c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/Caddyfile",
+      "size": 580,
+      "sha256": "137ee66fff3fc8f92e31cbf2ebe1c1cc87e98476068b24d1b815939367c751dd"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/Dockerfile",
+      "size": 788,
+      "sha256": "4fe22d91ef9a5939e2f0e094a91f808f21c326e6f672cd7d44c58deda0da0502"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/eslint.config.mjs",
+      "size": 436,
+      "sha256": "9e1f8b9d90ea793afed59595992745ec9e3f12d4b61990fddc88ae6625d2ae9c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/index.html",
+      "size": 781,
+      "sha256": "680754d798252dd70c4060101a2593c17d3bab74dde3b4edd3c3183ba5c4348a"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/package-lock.json",
+      "size": 96600,
+      "sha256": "7659861669bf63ef70984ce9c0ab9d2249e243b46ded98874a20a511d9fa48bd"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/package.json",
+      "size": 867,
+      "sha256": "070af099a710591d3a72a366eb2729552e8ae2668587acd232daf8609607d726"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/public/favicon.svg",
+      "size": 259,
+      "sha256": "1587eb9e38acae231448e2f031429e2b07341da235bd426cdb89f3910207843c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/README.md",
+      "size": 3115,
+      "sha256": "9b440b05b8826d57eea601cec5e4851bf79f4293a572e83899c3690249e58303"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Account.tsx",
+      "size": 7264,
+      "sha256": "cffaba0f54bf00a2a23d5f3b43a9f4418a77b9b48929649e62f2d368dc032327"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Agents.tsx",
+      "size": 11079,
+      "sha256": "8aad49aeb08b9444c8042bb95189a716b4ee482208049c83d30e3df12723971b"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/AlertWorkflow.tsx",
+      "size": 23267,
+      "sha256": "3f1a7f04b465bcd845f9586c932946e6faf4306df4fe2b73060e575ee302c625"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/api.ts",
+      "size": 29679,
+      "sha256": "53121f28f44cdfcd2217a866f52589d437dab1f0bb812ee823f3ac95acd1b9e9"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/attack/Graph2D.tsx",
+      "size": 29563,
+      "sha256": "2792f45f54df840d479b5a90f57f0c6035e0f454dcfbf28a0247ffa1d122af88"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/attack/Graph3D.tsx",
+      "size": 3091,
+      "sha256": "53f45c20cecf0c32300d70a323b0488a525450063ec263c85ddcd519d7957799"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/attack/layout.ts",
+      "size": 6403,
+      "sha256": "a93031d12c34be70c1498a80af8344b95c518ec9db65ed386fcd4ed5d9701cff"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/attack/scene3d.ts",
+      "size": 24355,
+      "sha256": "85f85742db887dac3f3659e776c4739c5ed073ab3faae305f9d8cdbceb479804"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/attack/Story.tsx",
+      "size": 13156,
+      "sha256": "bbe2ff4915a8ea9fc7c0bf294ce38144aaaa25fd17a2e9beb92f9f72cb991ae0"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/attack/types.ts",
+      "size": 8962,
+      "sha256": "1112a145a49c25d5a76d302befda1ba7374f78f6685055ec6791fc0cf75c1260"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/attackpath.css",
+      "size": 32298,
+      "sha256": "7e6266c5c737a01bce8569a9d4e351ff8447930c83ae115cdd617229c3fdef2c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/AttackPath.tsx",
+      "size": 34493,
+      "sha256": "9d971ffa5b1c4c77507d7a6449062ad4667076b09bfcf4e0947b31c95ebaaa3a"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/base.css",
+      "size": 3379,
+      "sha256": "ffe022a8eba454d51b43f86665b1b37062510019ee704bfd826e6aa456ca3ac7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/charts.tsx",
+      "size": 59399,
+      "sha256": "a1e31e41df431acb43310b322fe50d3d09d880bacd55d0e93f0b621ea7a3efd2"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ChatDrawer.tsx",
+      "size": 13760,
+      "sha256": "c09857cf572284d9ccb8df4bfd8c367d6400bd6d2192428f7c2098feb9e7c37c"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/cinema.css",
+      "size": 21489,
+      "sha256": "f5ef4dbe147114e74cbaa21c40956b008b506001095a156f169c838ce45aed29"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ciso.css",
+      "size": 10719,
+      "sha256": "e86a4019238bc3642f864ddf6ceb05f8ab0d241624b5bac5547fb172bfcd2ad0"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Ciso.tsx",
+      "size": 26199,
+      "sha256": "f8841ab77b21970652b09cc16c2ce27c643c142d680649040a39385e9b4540b2"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/console/AnimatedCharts.tsx",
+      "size": 74799,
+      "sha256": "4ddfcf89f624b3fd7814cf94f1de396f99a6c73135a39fd60d16fde9edd82430"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/console/CommandCenterHero.tsx",
+      "size": 24773,
+      "sha256": "0ebac5c4c8259332321c16c5af3df6573c194d392b30a18d2895f5d577e62ddf"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/console/console.css",
+      "size": 16540,
+      "sha256": "a46856f85a0f361f9595104df2b11013fae283f943a7ad4408f3f2bd3b10252d"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/console/ConsoleShell.tsx",
+      "size": 1567,
+      "sha256": "f2b7dce62a13382d024084787b18ec1c16500c43e566a7489a1fd5e960e55466"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/console/data.ts",
+      "size": 2353,
+      "sha256": "e58c783f9aed51db9b177bdc3f6fe5cfd217903b05463f733867bd272020881a"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/console/EndpointsView.tsx",
+      "size": 35913,
+      "sha256": "314a73d43779cf470bec22beabf8c96d2ae30a68926762f42109ede07f308a19"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/console/shared.tsx",
+      "size": 16972,
+      "sha256": "ef7344db6866aadb2fae05b70fd7650766c2d50b0e4a35b6de4b42cc618391e7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/CrowdStrike.tsx",
+      "size": 9757,
+      "sha256": "08d91d388e7f7697b97956ffe524d93320d53a606dcf5ef652d794a0fa063707"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Dashboard.tsx",
+      "size": 13310,
+      "sha256": "c100a59507106b43a57c34bd1dfbe867a16fa8042f8c80b7c0146c826870c949"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Detail.tsx",
+      "size": 37665,
+      "sha256": "2d521c94903c76446cc5db9656292706543455b73def3b60e9140354ff9f1093"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Detection.tsx",
+      "size": 17297,
+      "sha256": "784d7b5a9a17d2794053feada7d25e2387f06c5adc69c7c489d6be6aaea66f10"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/download.ts",
+      "size": 1535,
+      "sha256": "f84a025208c5896ea1680af788ac65bd1d036ee25e859333ac6702bfcd11c241"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Inventory.tsx",
+      "size": 6462,
+      "sha256": "3db7b14dcbe1975e7f11a0189720aa5679de1f96008d7047445060c90aa3fc03"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/InvestigationReport.tsx",
+      "size": 33688,
+      "sha256": "dfebef96c59ccc49090f1aa5ef7840cbdce072c3384c2fa8a5c120af3dc8f1ea"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Kpis.tsx",
+      "size": 11594,
+      "sha256": "cf0e8a4a46bd2ea7aa6cb94437a7c0f6f18768b0eb392a9bcea31e1d9b000abb"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Login.tsx",
+      "size": 3640,
+      "sha256": "c2facf2a4f99e125c1b2e7718001791c8e799ca20f6f6ba0dfb3286c93093b35"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/main.tsx",
+      "size": 10824,
+      "sha256": "df4a0884593400bb32e87a9010e6363e264dfef87a43e56b1fc12e94c34ba087"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/motion.ts",
+      "size": 15694,
+      "sha256": "7dbf86836225d8a6d7762da202a396345f63c83da5d3d1dcd37dd0bd953f2dba"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Operations.tsx",
+      "size": 18804,
+      "sha256": "dbaa834abc249f11e60f389daad4482937c329ed98d4f61c016f16f1fe5ac357"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Overview.tsx",
+      "size": 31444,
+      "sha256": "1171da519b12bf9fc71bf7fc411c287af49539cf2aa24859730a7d3493bed584"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/patchmanagement.css",
+      "size": 28460,
+      "sha256": "2e014a4588f46a047699d695b292907164464aab74ee82975c79cb817774c0d3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/PatchManagement.tsx",
+      "size": 88445,
+      "sha256": "32873532cee4c1cceac3d5a96b2f9e5ed952c0952ed39acd71c3b779eed714f3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/patchpilot.ts",
+      "size": 1648,
+      "sha256": "86bfa496c89fee141b0ee579f5a133e8fb441c5e5edbca55b8f339fd022262fe"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Provenance.tsx",
+      "size": 1386,
+      "sha256": "e71576f652199c334fe6a592bec47326d4d49a989e298d7581458fcb5d9bd626"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Queue.tsx",
+      "size": 9771,
+      "sha256": "6ca05f2953a43edfadf3a7fbc188d881894e0e54ba35983402e78825bd300479"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Recovery.tsx",
+      "size": 3779,
+      "sha256": "17b6c696b16fd3acb02cc00daf2b05c9695385729f003e7a13d3edb4b0e4ffb7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/redact.ts",
+      "size": 494,
+      "sha256": "8d4bbefcf6c7b56479048525fd071add977505bc3437f57b11e80f2df8729460"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/redesign.css",
+      "size": 16477,
+      "sha256": "4dee5c76370099581cd9ceff591ce82df9dddfd59469b5b23f862876fef52ecb"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/report.css",
+      "size": 37724,
+      "sha256": "b58fcc0511a0d2b23b344d25f096f0ddaeea9267a933fe8c3d8fbe175c8e6c04"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/reportModel.ts",
+      "size": 18669,
+      "sha256": "cff4938d61504ab30032376c26483466b03f097e2460eeb78a3230280f59e471"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Research.tsx",
+      "size": 10120,
+      "sha256": "d098069b50e8c2b8787d0aadc624ec1f80d65994a4ee2e1f4b0225106096866e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Risks.tsx",
+      "size": 6823,
+      "sha256": "284f6592ca18e412f0238bc75ae6bdf70e2199f8ea1f31289763d4318907268d"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/Settings.tsx",
+      "size": 8962,
+      "sha256": "0b3ca88bfbaa6fd4b3f693d51a0ce75525f71b8aa8a4310ded3ff771efa54dbc"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/styles.css",
+      "size": 39547,
+      "sha256": "145cc4dfd7e43a55a2a8371a139366b4317cc12b0ff2e0c129c8d9770a2fc71b"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/theme-cyber.css",
+      "size": 5192,
+      "sha256": "0a788ddaf6c9d2fcd171468caecad84a5d1d4147cbc03e1dc4b075836032071b"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/tokens.css",
+      "size": 3716,
+      "sha256": "f366f155a517b2edff047179829731e16473494c7a1ee566d487920d944ab96e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/AppHeader.tsx",
+      "size": 12555,
+      "sha256": "4cccdda191e4e5ab00d3239fa0209e74bc4e1af55a6fdadbdd118885b34b8253"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/ChartCard.tsx",
+      "size": 1391,
+      "sha256": "f7750f006d19d426c77a5976595b821d42e168029abf6097ecc3f3ffb1d37bd2"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/Charts.tsx",
+      "size": 6787,
+      "sha256": "b4b1f8b639a524c830b649cc0ce076f55f09e86aa916a36282739fecb11bd01d"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/CommandPalette.tsx",
+      "size": 5354,
+      "sha256": "0348c588cf27427ebfcf1e0c7ae98551f8fc343a02c1cae502b2efe0aa535d51"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/DataTable.tsx",
+      "size": 3892,
+      "sha256": "b166f51f6e97563b62416f0e3f34690fe042ee0d3a58fb7f4ca640a34c569392"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/DateRangePicker.tsx",
+      "size": 1799,
+      "sha256": "bde9d158eb5cb92da2e3be1bf18e82c72ee0d64b914029277b49bd3bc0135417"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/FilterChipGroup.tsx",
+      "size": 1511,
+      "sha256": "b175df062586a502df3edf476cf839ab2af4e62b0c72eef6402d301b880f5e56"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/KillChain.tsx",
+      "size": 1778,
+      "sha256": "4e89fdfc9b2cbdb4a3356d655b03917187110abd9ab54ed383bd10312eb7401f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/logic.ts",
+      "size": 5003,
+      "sha256": "a94f8d79c1e14c417a7ab651bf279cd5dd429efd05d4344b8aaaee60b97543b5"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/nav.ts",
+      "size": 6816,
+      "sha256": "6b36adbb37642c6f3dd8fe0136a874e6ebf7aadd8f64b9939a343cf3671ede12"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/RiskTile.tsx",
+      "size": 1954,
+      "sha256": "30b9eb36db58531f99d672eaa595de70b475acbc22c893c98fac34517da403d8"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/SettingsRow.tsx",
+      "size": 820,
+      "sha256": "39b2fa22146b158083eaf04c2e3015a8dca26740cde8886be8ad2695b00f10da"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/shell.css",
+      "size": 15100,
+      "sha256": "a69d84c1c1a57d9d297a500597b3afc8a6bf81033d7402a88125feb2f1815e90"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/StatCard.tsx",
+      "size": 871,
+      "sha256": "6078466929d6be17bb503268c149b972c042dd95204293965f5964a4a4bb3774"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/ui/ui.css",
+      "size": 21345,
+      "sha256": "49c146bdd13d963bec8b118774fcf79e7b3f710afaa79d32474b0cf18e666651"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/workflow.css",
+      "size": 18524,
+      "sha256": "5a0b7862969b4c681d087ff16fd29c0233416b9f351d122449f98628c09e4a7e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/src/WorkflowWorkbench.tsx",
+      "size": 45578,
+      "sha256": "763ae436287bf22f211eeab64bf0061e9a2625f3d9a31e6d170e6596b2d946c0"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/api.test.ts",
+      "size": 3116,
+      "sha256": "575c56469043595093c33767c77afd34811f9f0fe69295815203d9a8cf5220a6"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/attack.test.ts",
+      "size": 15433,
+      "sha256": "756b1422ab962540a6e1c306dc29e09b280cedd36c6afb0c4d5a0957c47c9cb3"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/browser.mjs",
+      "size": 13252,
+      "sha256": "66e5660927d615653be44faa4c42f0f811ce2d51472ce7b2834219f068b5339f"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/chat.test.ts",
+      "size": 20723,
+      "sha256": "a10db05fe838ef5cb27f2d49379d7c3e030d30f23b3c31df28ed8103c4af0fca"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/console.test.ts",
+      "size": 11266,
+      "sha256": "0e3369434ea2134d7c64e79eca1fed675988f869d2b585cff1c87c83d9f2a773"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/crowdstrike.test.ts",
+      "size": 2366,
+      "sha256": "54ba4222c33f7d5d1d84b79ad006300b2a3fb4e2cb29aa550b16b6d49c2e42fd"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/fixture.py",
+      "size": 1827,
+      "sha256": "c3395b1442f1578e2e39b3fa6ad12bfb202c921f861f39b689b505c15894a086"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/nav.test.ts",
+      "size": 4110,
+      "sha256": "76355b8025b9890d5b1d28e606eb09cb06b5e3685e3aecee0f7f6c5fb3efbcd1"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/reportModel.test.ts",
+      "size": 2647,
+      "sha256": "5c2ac5f301c45ac33460995cee4083ec730bb784d1bdb9e09d1b324f6178a7f0"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/research.test.ts",
+      "size": 5481,
+      "sha256": "e1d2b3731daf9a422e2a9afe030eaa71cd4e77de47e153fe445e70c454351323"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/ui.test.ts",
+      "size": 6147,
+      "sha256": "e3617f66ed403175b33b20ba4f2440a350b86bc0c3954b6b52c99a0fce35212a"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tests/workflow.test.ts",
+      "size": 7407,
+      "sha256": "55bd34f86233338ce33b9ca59a40d4bf078467f1541edc202ecab247840ef05e"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/tsconfig.json",
+      "size": 227,
+      "sha256": "984f0640fd5fbba718b99fb72a67a462f69ad957b6b9e022670140c99a5f9bd7"
+    },
+    {
+      "area": "standalone-patchpilot",
+      "path": "socbench-frontend/vite.config.mjs",
+      "size": 267,
+      "sha256": "87042bc767838fdb83730aa3eb15ae433901402a085e877e86a14898c405ad78"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": ".env.example",
+      "size": 5471,
+      "sha256": "751ee5b9a87c6a61cbfbaedbbb2a0e4c18ddf1a3c89045aeef0209e832e4eaa8"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/adapters.py",
+      "size": 19064,
+      "sha256": "db0608715f07c69e7389a9e77465151099add47259ff0ac5c1bca7f218f233ca"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/collector.py",
+      "size": 16059,
+      "sha256": "0a5bb573c64469b1ece273d88bf69b17b8795626b7da20e3fdadad1a70cc1b00"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/config.py",
+      "size": 3681,
+      "sha256": "b6dac4b8ff42e7768aabe97763bc8ae2321c6e4ddabc610d2979495357c3787a"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/db.py",
+      "size": 9691,
+      "sha256": "cd19897528892f39bf9caa2f5cc448a7baaa57c614d8fca6a6f9b05b3238dbb7"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/llm.py",
+      "size": 40037,
+      "sha256": "3982c65a400dfc0f7f2837f62ee16c850d822e4c16d69945377974f2930f9569"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/main.py",
+      "size": 48892,
+      "sha256": "42560c3e3842697f3ac4ac1d3b9e9c357204fe99355831457b1204b3a00209cd"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/orchestrator.py",
+      "size": 73525,
+      "sha256": "ac918293a1c8d5cc1ca40bc1029aeb8cbd2848a8153de058c942aeaed17ed1ba"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/patch_intel.py",
+      "size": 6394,
+      "sha256": "92056529d457c374332b73c34f9401c1433876380ad4884bd0656f2e5267156e"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/policy_engine.py",
+      "size": 7997,
+      "sha256": "915ef61baf8e16de9d745f89c9db068f41b0c01921cc30a77bf1ffaa4daa96b6"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/remote.py",
+      "size": 62682,
+      "sha256": "b06ec74b19a98b9e10b6b63abbf25ee7485a999be61c5f92d7258f18fabdfdca"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/report.py",
+      "size": 19202,
+      "sha256": "9a6faaf635143a7bc6819ebf6201cb18f739423fb1c03fb0d2087095c7d1b099"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/scoring.py",
+      "size": 5082,
+      "sha256": "cee556696db43a9805561f1f12b49161ab635753eb9e1aa3869b6f5e72bf1756"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/seed.py",
+      "size": 30466,
+      "sha256": "42b40c715267c590a46aac3a347c76db0c52089f76087695a599c54727478b0f"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/app/transport.py",
+      "size": 9233,
+      "sha256": "c02aadfff0fe4d06c39afb4f1c713e5fc6a9710233c1b4bad80db0aa1e2143d3"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/Dockerfile",
+      "size": 643,
+      "sha256": "f3362a594f3ec3c36104604748eb06390ebd3f35814f019766093723c0b80d3c"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/requirements.txt",
+      "size": 346,
+      "sha256": "cfa76c052a18a98ea021f96546357b55cc871b7d08be8f0d0aa41ef0cfff2325"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/tests/conftest.py",
+      "size": 3518,
+      "sha256": "fa539c0131b5f3dbf1d2598b7d6c0b25c1e6275b07e8cb04e10b33f83fe499b7"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/tests/test_api.py",
+      "size": 21473,
+      "sha256": "32042ea8f2c0ac039f606c3d8542167595c43a464b9dc4183ea38b4e170dd520"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/tests/test_llm.py",
+      "size": 28982,
+      "sha256": "511a32b3d7539c5cf080e1a338ca3b0500dbbd313c43a0d9b23e771e209b2ac2"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/tests/test_pipeline.py",
+      "size": 23687,
+      "sha256": "f6d2e0579c0cda245f6e801a5f0158cd01ceb5c1fe52d0683ebb4abe1a6d2b1f"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "backend/tests/test_real_transport.py",
+      "size": 26250,
+      "sha256": "7e9f65f3521fe5cf165a1cdaac9254fc99bbdcd4c9937ba66227bb9fc83ec348"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "README.md",
+      "size": 8245,
+      "sha256": "04c4701f32a540467fc1040c15951facf4b232b6be53211790d89a9e4ca1039f"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "scripts/add_linux_target.ps1",
+      "size": 4144,
+      "sha256": "aa04d0e85b6f5adea654b603b9fafb2670465cb0f39e0538cc3d4506b01d5f1c"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "scripts/check_targets.py",
+      "size": 3521,
+      "sha256": "9c5bd3056129bcb5724b5e686153017e414117a79ee4549f8c9cb5f49b2af44b"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "scripts/linux_setup.sh",
+      "size": 7693,
+      "sha256": "c2284d45297a75119068068a9d581ff66512822de6df54b0a7d0df928749d636"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "scripts/run_local.ps1",
+      "size": 4016,
+      "sha256": "17c6cf69d847d0ad4083436895928873a95a0a29156938abdf6fc8e473d141eb"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "scripts/trivy_push.py",
+      "size": 7723,
+      "sha256": "9b95ad5922a87bffdba0f99880dc6c94cf930560a56061deaecdb39a89327bb0"
+    },
+    {
+      "area": "integrated-patchpilot",
+      "path": "secrets/targets.example.json",
+      "size": 533,
+      "sha256": "9a185989b3295e0954e5337dc8641a9d2228f544ce6eda5bc4f69dd8f6506e4f"
+    },
+    {
+      "area": "socbench-frontend-integration",
+      "path": "src/main.tsx",
+      "size": 10824,
+      "sha256": "df4a0884593400bb32e87a9010e6363e264dfef87a43e56b1fc12e94c34ba087"
+    },
+    {
+      "area": "socbench-frontend-integration",
+      "path": "src/patchmanagement.css",
+      "size": 28460,
+      "sha256": "2e014a4588f46a047699d695b292907164464aab74ee82975c79cb817774c0d3"
+    },
+    {
+      "area": "socbench-frontend-integration",
+      "path": "src/PatchManagement.tsx",
+      "size": 88445,
+      "sha256": "32873532cee4c1cceac3d5a96b2f9e5ed952c0952ed39acd71c3b779eed714f3"
+    },
+    {
+      "area": "socbench-frontend-integration",
+      "path": "src/patchpilot.ts",
+      "size": 1648,
+      "sha256": "86bfa496c89fee141b0ee579f5a133e8fb441c5e5edbca55b8f339fd022262fe"
+    },
+    {
+      "area": "socbench-frontend-integration",
+      "path": "src/ui/nav.ts",
+      "size": 6816,
+      "sha256": "6b36adbb37642c6f3dd8fe0136a874e6ebf7aadd8f64b9939a343cf3671ede12"
+    },
+    {
+      "area": "socbench-frontend-integration",
+      "path": "tests/browser.mjs",
+      "size": 13252,
+      "sha256": "66e5660927d615653be44faa4c42f0f811ce2d51472ce7b2834219f068b5339f"
+    },
+    {
+      "area": "socbench-frontend-integration",
+      "path": "tests/nav.test.ts",
+      "size": 4110,
+      "sha256": "76355b8025b9890d5b1d28e606eb09cb06b5e3685e3aecee0f7f6c5fb3efbcd1"
+    }
+  ]
+}

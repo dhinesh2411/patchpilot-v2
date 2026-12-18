@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Compatibility layer, loaded after base styles. Maps "--cy-*" tokens to
+   the CrowdStrike Falcon Foundry Obsidian Tactical palette
+   in tokens.css, preserving WCAG AA contrast and avoiding side-tab borders
+   on rounded cards.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  /* Brand */
+  --cy-primary: var(--color-accent-text);
+  --cy-primary-hover: #5eead4;
+  --cy-primary-tint: var(--color-accent-soft);
+  /* --cy-btn keeps white text (#fff) in ui.css .fchip[aria-pressed="true"] >= 4.5:1 */
+  --cy-btn: #096e5d;
+  --cy-btn-hover: #0b7d6a;
+  /* Page + surfaces */
+  --cy-page-top: var(--soc-canvas-deep);
+  --cy-page-bottom: var(--soc-canvas-edge);
+  --cy-surface: var(--color-paper-2);
+  --cy-surface-solid: var(--color-paper-2);
+  --cy-border: var(--color-rule);
+  --cy-radius: var(--radius-card);
+  --cy-shadow: none;
+  --cy-shadow-pop: var(--shadow-pop);
+  /* Risk: marks use severity hues; text and fills preserve WCAG AA contrast. */
+  --cy-risk-high: var(--chart-sev-critical);
+  --cy-risk-high-fill: var(--color-bad-soft);
+  --cy-risk-high-ink: var(--color-ink);
+  --cy-risk-high-text: var(--color-bad);
+  --cy-risk-mid: var(--chart-sev-medium);
+  --cy-risk-mid-ink: var(--color-accent-ink);
+  --cy-risk-low: var(--chart-sev-low);
+  --cy-risk-low-ink: var(--color-accent-ink);
+  /* Charts */
+  --cy-bar: var(--chart-cool);
+  --cy-bar-hover: var(--chart-accent);
+  --cy-grid: var(--color-rule);
+  /* Text */
+  --cy-heading: var(--color-ink);
+  --cy-body: var(--color-ink-2);
+  --cy-muted: var(--color-muted);
+  --cy-muted-text: var(--color-muted);
+}
+
+/* ---------- Cards: flat obsidian surfaces with hairline borders ---------- */
+.cc-panel,
+.ui-card {
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+/* ---------- Risk tiles and pills: outlined dark obsidian badges ---------- */
+.shell .risk-tile[data-level],
+.shell .risk-pill[data-level],
+.risk-tile[data-level],
+.risk-pill[data-level] {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule-2);
+}
+.shell .risk-tile[data-level="high"],
+.shell .risk-pill[data-level="high"],
+.risk-tile[data-level="high"],
+.risk-pill[data-level="high"] {
+  background: var(--color-bad-soft);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fca5a5;
+}
+.shell .risk-tile[data-level="mid"],
+.shell .risk-pill[data-level="mid"],
+.risk-tile[data-level="mid"],
+.risk-pill[data-level="mid"] {
+  background: #1c1606;
+  border-color: rgba(234, 179, 8, 0.5);
+  color: #fde047;
+}
+.shell .risk-tile[data-level="low"],
+.shell .risk-pill[data-level="low"],
+.risk-tile[data-level="low"],
+.risk-pill[data-level="low"] {
+  background: #0b192e;
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #93c5fd;
+}
+
+/* Ensure Mint-Teal active filter chips and icon links stay AA-compliant even if ui.css loads later */
+.chipgroup .fchip[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.chipgroup .fchip[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--color-accent-2);
+  background: var(--color-accent-2);
+  color: var(--color-accent-ink);
+}
+.ui-card .icon-link:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.ciso .ciso-technique {
+  color: var(--color-violet-text);
+  background: #141029;
+}
+
+/* ---------- Buttons: Mint-Teal primary and obsidian ghost ---------- */
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  font: 600 var(--text-sm) / 1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  border: var(--rule-hair) solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+  color: var(--color-accent-ink);
+}
+.btn-primary:disabled,
+.btn-ghost:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--soc-surface-2);
+  border-color: var(--color-muted);
+}
+.split-btn {
+  display: inline-flex;
+}
+.split-btn .split-main {
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+}
+.split-btn .split-toggle {
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  padding: 0 9px;
+  /* impeccable-disable-next-line side-tab -- divider between the two halves of the split button, not a card accent */
+  border-left: 1px solid
+    color-mix(in oklab, var(--color-accent-ink) 30%, transparent);
+}

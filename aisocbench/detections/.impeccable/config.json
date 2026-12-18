@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "frontend/src/styles.css"
+        ],
+        "createdAt": "2026-12-11T08:29:42.502Z",
+        "reason": "Intentional severity-row indicator pattern on data table rows (critical/high), not a UI tab component. Attribution unknown — predates this session."
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "frontend/src/styles.css"
+        ],
+        "createdAt": "2026-12-10T11:44:50.946Z",
+        "reason": "Claude, at user's request to match main's UI: case-queue row severity stripes (tbody td inset box-shadow) are main's original design, on table cells not rounded cards; present on main since 9dfc575"
+      }
+    ]
+  }
+}
