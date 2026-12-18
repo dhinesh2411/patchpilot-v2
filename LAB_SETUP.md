@@ -505,6 +505,8 @@ top (target selector + selected target summary + open/verified/total finding cou
 * **Settings** - targets, JSON import, webhook ingestion, vulnerability platforms, CI repositories, LLM + token/USD
   usage panel (pricing source and rates shown). No scanner card, no policy/approval/autopilot/SLA/demo UI.
 
+**Automatic runs (default on):** saving a target in Settings → Targets immediately starts an autonomous analysis run for it (discovery, parallel service-analysis agents, knowledge boards, inventory). Importing a scanner report, pushing a live webhook or pulling from a vulnerability platform with findings immediately starts the autonomous patch workflow for the matched target; if a run is already active, one follow-up per target is queued/merged and starts automatically when the active run finishes. `/api/status` shows `autoRun` and `queuedAutoRuns`; events `auto_run.started|queued|skipped` are in the Activity Log. Configure under `autoRun` in config.yaml (`enabled`, `analyzeOnTargetSave`, `patchOnFindings`).
+
 **Live agent run - parallel teams, agent boards, independent verification:** the supervisor discovers the target and
 launches parallel teams with `spawn_agents` (sub-agents can spawn their own). Service-analysis agents record live facts
 with `record_service_analysis` and define up to 4 real knowledge boards with `define_graph_view`; confirmed non-CVE
@@ -555,7 +557,7 @@ the report for a completed run is drafted by the report-writer agent from the ve
 ```powershell
 cd C:\Users\2636676\Downloads\patchpilot-v2
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest -q                                  # 97 passed
+.\.venv\Scripts\python.exe -m pytest -q                                  # 100 passed
 .\.venv\Scripts\python.exe run.py validate-config -c config.yaml
 .\.venv\Scripts\python.exe run.py init-keys -c config.yaml
 .\.venv\Scripts\python.exe run.py doctor -c config.yaml --fix            # required checks all OK

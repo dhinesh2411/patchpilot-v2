@@ -38,8 +38,8 @@ def create_app(config: AppConfig, *, runtime: AgentRuntime | None = None, llm: A
     kg = KnowledgeGraph(db)
     injected_runtime = runtime
     _llm = llm
-    state: dict[str, Any] = {"runtime": runtime, "active": None, "active_thread": None}
-    lock = threading.Lock()
+    state: dict[str, Any] = {"runtime": runtime, "active": None, "active_thread": None, "pending_runs": []}
+    lock = threading.RLock()
 
     app = FastAPI(title="PatchPilot", version=__version__, docs_url="/docs", redoc_url=None)
     app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=False,
@@ -136,9 +136,14 @@ def create_app(config: AppConfig, *, runtime: AgentRuntime | None = None, llm: A
         if not isinstance(body, dict):
             raise HTTPException(400, "Target payload must be a JSON object")
         try:
-            return settings_mgr.upsert_target(body)
+            res = settings_mgr.upsert_target(body)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
+        tid = str((res.get("target") or {}).get("id") or body.get("id") or "").strip()
+        if tid:
+            res = {**res, "autoRun": enqueue_auto_run(
+                "analysis", "target-configured", detail=f"target '{tid}' saved/updated", raw_target=tid)}
+        return res
 
     @app.delete("/api/config/targets/{target_id}")
     def remove_target(target_id: str) -> dict[str, Any]:
@@ -260,6 +265,11 @@ def create_app(config: AppConfig, *, runtime: AgentRuntime | None = None, llm: A
         res = import_scan_report(config, db, kg, scanner=scanner, text=text, target_id=target_id)
         if not res.get("ok"):
             raise HTTPException(422, res.get("error") or "import failed")
+        total = int(res.get("total") or 0)
+        if total > 0:
+            res = {**res, "autoRun": enqueue_auto_run(
+                "patch", "scanner-import", detail=f"{total} {res.get('scanner') or 'scanner'} findings imported",
+                raw_target=res.get("targetId") or target_id, finding_ids=res.get("findingIds"))}
         return res
 
     # ---------------------------------------------------------- live webhook ingestion
@@ -313,7 +323,13 @@ def create_app(config: AppConfig, *, runtime: AgentRuntime | None = None, llm: A
             })
         except Exception:
             pass
-        return {"ok": True, "via": "webhook", **res}
+        auto = None
+        total = int(res.get("total") or 0)
+        if total > 0:
+            auto = enqueue_auto_run(
+                "patch", "webhook-ingest", detail=f"{total} {res.get('scanner') or 'scanner'} findings via webhook",
+                raw_target=res.get("targetId") or target_v, finding_ids=res.get("findingIds"))
+        return {"ok": True, "via": "webhook", **res, "autoRun": auto}
 
     @app.post("/api/webhooks/ingest")
     async def webhook_ingest(request: Request, scanner: str | None = None, target_id: str | None = None) -> dict[str, Any]:
@@ -347,7 +363,14 @@ def create_app(config: AppConfig, *, runtime: AgentRuntime | None = None, llm: A
         res = reg.call(tool_map[name], ctx, {"target_id": target_id} if target_id else {})
         if not res.ok:
             raise HTTPException(502, res.error or f"{name} pull failed")
-        return {"ok": True, "platform": name, **(res.data if isinstance(res.data, dict) else {"data": res.data})}
+        data = res.data if isinstance(res.data, dict) else {"data": res.data}
+        total = int(data.get("total") or 0)
+        auto = None
+        if total > 0:
+            auto = enqueue_auto_run(
+                "patch", f"{name}-pull", detail=f"{total} findings pulled from {name}",
+                raw_target=target_id or data.get("targetId"), findings_briefs=data.get("findings"))
+        return {"ok": True, "platform": name, **data, "autoRun": auto}
 
     @app.put("/api/config/llm")
     async def save_llm(request: Request) -> dict[str, Any]:
@@ -462,6 +485,11 @@ def create_app(config: AppConfig, *, runtime: AgentRuntime | None = None, llm: A
                 active_run = active
         return {
             "name": "PatchPilot", "version": __version__, "mode": config.mode, "dryRun": config.dryRun,
+            "autoRun": {"enabled": config.autoRun.enabled, "analyzeOnTargetSave": config.autoRun.analyzeOnTargetSave,
+                        "patchOnFindings": config.autoRun.patchOnFindings},
+            "queuedAutoRuns": [{"targetId": p.get("target_id"), "kind": p.get("kind"),
+                                "reasons": p.get("reasons"), "queued": True}
+                               for p in (state.get("pending_runs") or [])],
             "llm": {"provider": config.llm.provider, "baseUrl": config.llm.baseUrl, "model": config.llm.model,
                     "configured": api_key_ok, **({"error": api_key_err} if api_key_err else {})},
             "targets": red.get("targets", []),
@@ -505,6 +533,141 @@ def create_app(config: AppConfig, *, runtime: AgentRuntime | None = None, llm: A
         rows = db.list_runs(limit)
         return {"runs": rows, "items": [run_to_pp(db, r) for r in rows], "count": len(rows)}
 
+    # ---------------------------------------------------------- event-driven auto-runs (targets / findings)
+    def _auto_goal_analysis(target_id: str) -> str:
+        return (
+            f"Target '{target_id}' was just configured. Autonomously analyse it now: discover it, maintain a shared plan with update_plan, "
+            "and spawn a parallel team of service-analysis agents to inspect its running services, technologies, endpoints, source code, "
+            "configuration and dependencies; record the facts with record_service_analysis and let the agents define their own knowledge "
+            "boards with define_graph_view (max 4 real boards). Record confirmed weaknesses of every class with record_vulnerability + evidence. "
+            "If open findings already exist for this target, also run the remediation and independent verification waves to fix what can truly "
+            "be fixed with evidence; keep exposure-only or unfixable items honestly open with residual risk, update statuses with verification "
+            "evidence and produce the report."
+        )
+
+    def _auto_goal_patch(target_id: str, detail: str) -> str:
+        return (
+            f"New vulnerability details arrived for target '{target_id}' ({detail}). Run the autonomous patch workflow now: maintain a plan "
+            "with update_plan, review the open/new findings (list_findings/get_finding), and use or build the service knowledge graphs "
+            "(record_service_analysis / define_graph_view if missing). Spawn parallel remediation agents and independent blind verifiers to fix "
+            "what can truly be fixed with real evidence (critical/high findings and any mitigated claim need two independent confirmations); keep "
+            "exposure-only or unfixable items honestly open with residual risk; update statuses with verification evidence and produce the report."
+        )
+
+    def _resolve_trigger_targets(raw_target: Any = None, finding_ids: Any = None, findings_briefs: Any = None) -> list[str]:
+        known = {str(t.id) for t in config.targets}
+        if not known:
+            return []
+        ids: set[str] = set()
+
+        def _add(v: Any) -> None:
+            s = str(v or "").strip()
+            if s in known:
+                ids.add(s)
+
+        _add(raw_target)
+        for fid in (finding_ids or [])[:500]:
+            try:
+                row = db.get_finding(str(fid))
+            except Exception:
+                row = None
+            if row:
+                _add(row.get("target_id"))
+                tgt = row.get("target") if isinstance(row.get("target"), dict) else {}
+                _add(tgt.get("targetId"))
+        for b in (findings_briefs or [])[:200]:
+            if isinstance(b, dict):
+                tgt = b.get("target") if isinstance(b.get("target"), dict) else {}
+                _add(tgt.get("targetId") or b.get("targetId") or tgt.get("host"))
+        if not ids and len(known) == 1:
+            ids |= known
+        return sorted(ids)
+
+    def enqueue_auto_run(kind: str, reason: str, *, detail: str = "", raw_target: Any = None,
+                         finding_ids: Any = None, findings_briefs: Any = None) -> Any:
+        """Start an autonomous run immediately when idle; otherwise queue/merge one follow-up per target."""
+        if not config.autoRun.enabled:
+            return {"skipped": True, "reason": "autoRun.disabled"}
+        if kind == "analysis" and not config.autoRun.analyzeOnTargetSave:
+            return {"skipped": True, "reason": "autoRun.analyzeOnTargetSave=false"}
+        if kind == "patch" and not config.autoRun.patchOnFindings:
+            return {"skipped": True, "reason": "autoRun.patchOnFindings=false"}
+        targets = _resolve_trigger_targets(raw_target, finding_ids, findings_briefs)
+        if not targets:
+            db.add_event(None, None, "auto_run.skipped", {"kind": kind, "reason": reason, "detail": detail,
+                                                          "error": "no configured target matched the trigger"})
+            return {"skipped": True, "reason": "no configured target matched the trigger"}
+        out: list[dict[str, Any]] = []
+        for tid in targets:
+            goal = _auto_goal_analysis(tid) if kind == "analysis" else _auto_goal_patch(tid, detail or reason)
+            run_id: str | None = None
+            with lock:
+                t = state.get("active_thread")
+                active_id = state.get("active")
+                active_row = db.get_run(active_id) if active_id else None
+                active = bool(t is not None and t.is_alive() and active_row and active_row.get("status") in {"queued", "running"})
+                if active:
+                    pending = state["pending_runs"]
+                    existing = next((p for p in pending if p.get("target_id") == tid), None)
+                    if existing is not None:
+                        merged_reasons = list(dict.fromkeys((existing.get("reasons") or []) + [reason]))
+                        existing["reasons"] = merged_reasons
+                        if kind == "patch" and existing.get("kind") != "patch":
+                            existing["kind"] = "patch"
+                            existing["goal"] = _auto_goal_patch(tid, "; ".join(r for r in merged_reasons if r))
+                            existing["detail"] = detail
+                        db.add_event(None, None, "auto_run.queued", {"targetId": tid, "kind": kind, "reason": reason,
+                                                                      "merged": True, "activeRun": active_id})
+                        out.append({"targetId": tid, "queued": True, "merged": True, "activeRun": active_id})
+                        continue
+                    pending.append({"target_id": tid, "kind": kind, "goal": goal, "reason": reason,
+                                    "detail": detail, "reasons": [reason]})
+                    db.add_event(None, None, "auto_run.queued", {"targetId": tid, "kind": kind, "reason": reason,
+                                                                  "merged": False, "activeRun": active_id})
+                    out.append({"targetId": tid, "queued": True, "merged": False, "activeRun": active_id})
+                    continue
+                try:
+                    run_id = start_background_run(goal=goal, dry_run=False)
+                except HTTPException as exc:
+                    db.add_event(None, None, "auto_run.skipped", {"targetId": tid, "kind": kind, "reason": reason,
+                                                                  "error": str(exc.detail)[:300]})
+                    out.append({"targetId": tid, "skipped": True, "error": str(exc.detail)[:300]})
+                    continue
+                except Exception as exc:
+                    db.add_event(None, None, "auto_run.skipped", {"targetId": tid, "kind": kind, "reason": reason,
+                                                                  "error": f"{type(exc).__name__}: {str(exc)[:250]}"})
+                    out.append({"targetId": tid, "skipped": True, "error": f"{type(exc).__name__}: {str(exc)[:250]}"})
+                    continue
+            if run_id:
+                db.add_event(run_id, None, "auto_run.started", {"targetId": tid, "kind": kind, "reason": reason,
+                                                                "detail": detail, "goal": goal})
+                out.append({"targetId": tid, "runId": run_id, "started": True})
+        return out[0] if len(out) == 1 else out
+
+    def _drain_pending() -> None:
+        """Start the next queued auto-run when the active run finishes (one merged follow-up per target)."""
+        while True:
+            with lock:
+                pending = state.get("pending_runs") or []
+                if not pending:
+                    return
+                active_id = state.get("active")
+                active_row = db.get_run(active_id) if active_id else None
+                if active_id and active_row and active_row.get("status") in {"queued", "running"}:
+                    return
+                item = pending.pop(0)
+            try:
+                run_id = start_background_run(goal=item["goal"], dry_run=False)
+            except Exception as exc:
+                msg = str(getattr(exc, "detail", exc))[:300]
+                db.add_event(None, None, "auto_run.skipped", {"targetId": item.get("target_id"), "kind": item.get("kind"),
+                                                              "reason": item.get("reason"), "error": msg})
+                continue
+            db.add_event(run_id, None, "auto_run.started", {"targetId": item.get("target_id"), "kind": item.get("kind"),
+                                                            "reason": item.get("reason"), "reasons": item.get("reasons"),
+                                                            "detail": item.get("detail"), "goal": item["goal"], "fromQueue": True})
+            return
+
     def start_background_run(goal: str | None = None, dry_run: bool | None = None,
                              pre_run_id: str | None = None) -> str:
         enabled_ci = any(prov.enabled and prov.repositories for prov in (config.ci.github, config.ci.gitlab))
@@ -533,6 +696,10 @@ def create_app(config: AppConfig, *, runtime: AgentRuntime | None = None, llm: A
                     db.update_run(run_id, status="failed", error=f"{type(exc).__name__}: {str(exc)[:1000]}")
                 finally:
                     state["active"] = None
+                    try:
+                        _drain_pending()
+                    except Exception:
+                        pass
 
             thread = threading.Thread(target=_worker, name=f"pp-run-{run_id}", daemon=True)
             state["active_thread"] = thread

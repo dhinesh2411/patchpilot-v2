@@ -254,6 +254,16 @@ export function PatchManagement() {
             <span className={`pm-chip ${llmOk ? "pm-chip-ok" : "pm-chip-warn"}`}>
               <Sparkles size={12} aria-hidden="true" /> {llmOk ? `LLM: ${status?.llm?.model || "configured"}` : "LLM not configured"}
             </span>
+            {status?.autoRun?.enabled && (
+              <span className="pm-chip pm-chip-ok" title="Targets are auto-analysed when saved; new vulnerability reports automatically start or queue a patch run.">
+                <Sparkles size={12} aria-hidden="true" /> Auto-run: on
+              </span>
+            )}
+            {(status?.queuedAutoRuns || []).map((q: any, i: number) => (
+              <span key={i} className="pm-chip pm-chip-info" title={`Queued auto-run (${q.kind}): ${(q.reasons || []).join(", ")}`}>
+                <Activity size={12} aria-hidden="true" /> Queued: {q.targetId} ({q.kind})
+              </span>
+            ))}
             {activeRun && (
               <span className="pm-chip pm-chip-info"><Activity size={12} aria-hidden="true" /> Run in progress · <span className="mono">{activeRun}</span></span>
             )}

@@ -428,6 +428,14 @@ class PlatformsConfig(_Base):
     qualys: QualysConfig = Field(default_factory=QualysConfig)
 
 
+class AutoRunConfig(_Base):
+    """Event-driven automation: start autonomous runs automatically when a target is configured or new
+    vulnerability details arrive. Agents still decide how to analyse / fix / verify / report."""
+    enabled: bool = True
+    analyzeOnTargetSave: bool = True
+    patchOnFindings: bool = True
+
+
 class WebhookConfig(_Base):
     """Live push ingestion: external scanners / CI / platforms POST reports to /api/webhooks/ingest.
 
@@ -453,6 +461,7 @@ class AppConfig(_Base):
     ci: CIConfig = Field(default_factory=CIConfig)
     platforms: PlatformsConfig = Field(default_factory=PlatformsConfig)
     webhooks: WebhookConfig = Field(default_factory=WebhookConfig)
+    autoRun: AutoRunConfig = Field(default_factory=AutoRunConfig)
     _base_dir: Path = PrivateAttr(default=Path.cwd())
     _source_path: Path | None = PrivateAttr(default=None)
 

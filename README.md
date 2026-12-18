@@ -137,6 +137,8 @@ container image redeploy, dependency PR/MR + CI, K8s rollout) → verify with pr
 failure → persist everything (runs, agents, messages, tool calls, events, snapshots, findings, graph,
 provider-reported LLM token usage) → auto-generate HTML + PDF report.
 
+**Automatic event-driven runs:** with `autoRun.enabled: true` (default), configuring a target automatically enqueues an analysis run (discover → service-analysis team → knowledge boards/inventory), and new vulnerability details from imports/webhooks/platform pulls automatically enqueue a patch run for the matched target (or merge one queued follow-up while a run is active; a single dispatcher starts it right after). The run goals are generic workflow instructions — the agents still plan, spawn, decide fixes, verify independently and report.
+
 **Agent-owned plan + runtime budget feedback:** every agent gets `update_plan` (a shared task board stored per run and preloaded in every child's context) and every tool observation carries a `[harness runtime: step X/Y · elapsed · tokens used · plan ...]` note so agents can pace themselves and delegate instead of looping in analysis; active runs can be stopped at the next safe boundary (`POST /api/runs/{id}/stop`, UI Stop run button) and persist as `stopped` without a report.
 
 **Agent teams + agent-defined knowledge boards + independent verification:** after `discover_target`, the
@@ -168,7 +170,7 @@ patchpilot-v2/
   run.py                       PatchPilot CLI: validate-config | doctor | init-keys | import-scan | report | init-db | serve | run
   requirements.txt
   app/                         PatchPilot backend (FastAPI, harness, tools, normalisers, KG, reports, settings, compat)
-  tests/                       97 tests (pytest)
+  tests/                      100 tests (pytest)
   aisocbench/                  complete copy of the aisocbench stack configured for v2:
     frontend/                  the console UI (React/Vite); Patch Management includes native Target Graph + Settings tabs
       src/patchpilot/          PatchPilotSettings.tsx, TargetGraph.tsx, patchpilot-pages.css
@@ -227,6 +229,12 @@ cd C:\Users\2636676\Downloads\patchpilot-v2
   status/validation — they are reported with hints.
 * `agent`: runtime budgets only (`maxSteps`, `subagentMaxSteps`, `maxDepth`, `maxSubagents`,
   `maxParallelToolCalls`, `maxParallelAgents`, output-size limits).
+* `autoRun`: event-driven automation (default enabled): `enabled`, `analyzeOnTargetSave`, `patchOnFindings`.
+  Saving a target in Settings starts a plan-driven analysis run for it automatically; a JSON import, live webhook
+  ingest or vulnerability-platform pull with findings starts the autonomous patch workflow for the matched target
+  immediately when idle, or queues/merges one follow-up per target while a run is active (started automatically when
+  the active run finishes). Events: `auto_run.started`, `auto_run.queued`, `auto_run.skipped`; `/api/status` exposes
+  `autoRun` and `queuedAutoRuns`. Set `autoRun.enabled: false` to require manual runs only.
 
 ### Scanners (multi-engine, real)
 
@@ -336,7 +344,7 @@ Mutating tools (intercepted in `dryRun`): `ssh_exec`, `ssh_write_file`, `winrm_e
 
 ```powershell
 cd C:\Users\2636676\Downloads\patchpilot-v2
-.\.venv\Scripts\python.exe -m pytest -q                 # 97 passed (PatchPilot backend)
+.\.venv\Scripts\python.exe -m pytest -q                 # 100 passed (PatchPilot backend)
 
 cd aisocbench\frontend
 node node_modules\typescript\bin\tsc --noEmit           # typecheck clean

@@ -176,7 +176,11 @@ export function PatchPilotSettings({ notify }: Props) {
         payload.winrm = win;
       }
       const res: any = await ppPost("/api/config/targets", payload);
-      notify(isNew ? `Target ${res.target?.id || payload.id} saved.` : `Target ${res.target?.id || payload.id} updated.`);
+      const auto = res.autoRun;
+      let autoNote = "";
+      if (auto?.started && auto.runId) autoNote = ` Auto-run started: ${auto.runId}.`;
+      else if (auto?.queued) autoNote = ` Auto-run queued for ${auto.targetId}${auto.merged ? " (merged with pending)" : ""}.`;
+      notify((isNew ? `Target ${res.target?.id || payload.id} saved.` : `Target ${res.target?.id || payload.id} updated.`) + autoNote);
       if (res.publicKey) {
         setPublicKeyInfo({ key: res.publicKey, username: payload.ssh?.username || "", host: payload.host });
       }
@@ -416,7 +420,8 @@ export function PatchPilotSettings({ notify }: Props) {
           <h2><ShieldCheck size={16} aria-hidden="true" /> Targets</h2>
           <p>
             Linux (SSH) · Windows (WinRM) · Docker host · Kubernetes. Secrets are write-only and never shown again.
-            {" "}Mode: <b>{live}</b>.
+            {" "}Mode: <b>{live}</b>. Saving a target automatically starts a plan-driven analysis run for it (auto-run);
+            new vulnerability imports / webhooks / platform pulls automatically start or queue the patch workflow.
           </p>
         </div>
         {publicKeyInfo && (

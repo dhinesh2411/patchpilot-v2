@@ -27,6 +27,7 @@ def base_config_data(tmp_path: Path) -> dict[str, Any]:
                 "apiKey": "sk-test-secret", "maxRetries": 0, "timeoutSeconds": 5},
         "agent": {"maxSteps": 8, "subagentMaxSteps": 5, "maxDepth": 2, "maxSubagents": 4,
                   "maxParallelToolCalls": 4, "maxParallelAgents": 4},
+        "autoRun": {"enabled": False, "analyzeOnTargetSave": True, "patchOnFindings": True},
         "scanner": {"engine": "trivy", "trivyPath": "trivy", "timeoutSeconds": 30},
         "targets": [
             {

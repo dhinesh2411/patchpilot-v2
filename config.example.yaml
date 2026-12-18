@@ -202,3 +202,7 @@ ci:
         access: write          # read | write | admin
         # tokenFile: secrets/gitlab-lab-juice-shop-gl.token  # optional per-repo token
         # apiUrl: https://gitlab.com/api/v4                  # optional per-repo API override
+autoRun:
+  enabled: true
+  analyzeOnTargetSave: true
+  patchOnFindings: true
